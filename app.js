@@ -12,7 +12,6 @@ const en=['OUR HANOK','HOUSE MANUAL','NEIGHBOURHOOD','GUEST GUIDE']
 const ui={
 welcome:'한유담에 오신 걸 환영합니다|Welcome to Hanyudam|ハニュダムへようこそ|欢迎来到Hanyudam',
 alt:['창가의 긴 탁자와 종이 조명|The long table and paper pendant by the windows|窓辺の長いテーブルと紙の照明|窗边的长桌与纸灯','대들보와 서까래 아래 주방|The kitchen beneath beams and rafters|梁と垂木の下の台所|梁与椽下的厨房','올려다본 대들보와 둥근 서까래|Looking up at the beams and round rafters|見上げた梁と丸い垂木|仰望大梁与圆椽'],
-plate:'대들보와 서까래|Beam and rafters|梁と垂木|梁与椽',
 prev:'이전 사진|Previous photo|前の写真|上一张',next:'다음 사진|Next photo|次の写真|下一张',
 map:'네이버 지도|Naver Map|NAVER地図|Naver地图',gmap:'구글 지도|Google Maps|Googleマップ|谷歌地图',keys:'버튼 설명|What the buttons do|ボタンの説明|按钮说明',listen:'설명 듣기|Listen|音声案内|播放讲解',stop:'정지|Stop|停止|停止',
 demo:'시안 · 이용 정보는 예시입니다.|Preview · Sample information|見本・仮の情報です|样稿 · 示例信息',
@@ -25,18 +24,17 @@ return `<section class="hero" aria-roledescription="carousel"><div class="slides
 <div class="cap"><h1 translate="no">Hanyudam</h1><p translate="no">SEOCHON, SEOUL</p></div>
 <div class="ctl"><button class="prev" aria-label="${t(ui.prev)}">${arrow(-1)}</button><span class="count" aria-live="polite">01 / 03</span><button class="next" aria-label="${t(ui.next)}">${arrow(1)}</button></div></section>
 `+langBar()+`<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
-<div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div>
-<figure class="detail"><div><img loading="lazy" src="rafters.jpg" alt="${t(ui.plate)}"></div><figcaption><span>02</span>${t(ui.plate)}</figcaption></figure>
-<div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`+houseBlock()}
+<div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div></div>`+houseBlock()}
 function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 语言 · 言語</span></p><div>${LANG_ORDER.map(i=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${LANG_NAMES[i]}</button>`).join('')}</div></div>`}
-function ryangBlock(r){if(!r)return ''
+function archBlock(r){if(!r)return ''
 const three='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M8 64 80 22l72 42"/><path class="post" d="M30 104V60M130 104V60M80 60V28"/><path class="beam" d="M18 60h124"/><circle cx="30" cy="55" r="5.5"/><circle cx="130" cy="55" r="5.5"/><circle cx="80" cy="25" r="5.5"/></svg>'
 const five='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M4 68 48 42 80 20l32 22 44 26"/><path class="post" d="M20 104V64M140 104V64M50 64V46M110 64V46M80 46V24"/><path class="beam" d="M10 64h140"/><path class="beam2" d="M40 46h80"/><circle cx="20" cy="59" r="5.5"/><circle cx="140" cy="59" r="5.5"/><circle cx="50" cy="41" r="5.5"/><circle cx="110" cy="41" r="5.5"/><circle cx="80" cy="20" r="5.5"/></svg>'
-return `<div class="ryang"><h3>${t(r.title)}</h3><p>${t(r.body)}</p>${r.photo?`<figure class="ryph"><img loading="lazy" decoding="async" src="rooms/ceiling.jpg" alt="${t(r.cap)}" width="1000" height="917"><figcaption>${t(r.cap)}</figcaption></figure>`:''}<div class="rydia"><figure>${three}<figcaption>${t(r.three)}</figcaption></figure><figure class="on">${five}<figcaption>${t(r.five)}</figcaption></figure></div><p class="leg">${t(r.legend)}</p></div>`}
+const dia=`<div class="rydia"><figure>${three}<figcaption>${t(r.three)}</figcaption></figure><figure class="on">${five}<figcaption>${t(r.five)}</figcaption></figure></div><p class="leg">${t(r.legend)}</p>`
+return `<section class="arch" aria-labelledby="arch-h"><h2 id="arch-h">${t(r.title)}</h2><ol class="feats">${r.items.map((f,i)=>`<li class="feat"><figure><div class="fph"><img loading="lazy" decoding="async" src="${f.photo}" alt="${t(f.cap)}" width="${f.w}" height="${f.h}" style="object-position:${f.pos}"></div><figcaption>${t(f.cap)}</figcaption></figure><h3><span>${two(i+1)}</span>${t(f.title)}</h3><p>${t(f.body)}</p>${f.diagram?dia:''}</li>`).join('')}</ol></section>`}
 function houseBlock(){const h=house
 return `<section class="house wrap"><p class="kick">${t(h.kicker)}</p><h2>${t(h.title)}</h2>${h.body.map(b=>`<p>${t(b)}</p>`).join('')}<p class="facts">${t(h.facts)}</p>
-${ryangBlock(h.ryang)}
 <ul class="rooms">${h.rooms.map(([img,n,d])=>`<li><figure><img loading="lazy" decoding="async" src="rooms/${img}.jpg" alt="${t(n)}" width="1000" height="667"></figure><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join('')}</ul>
+${archBlock(h.arch)}
 <div class="host"><h2>${t(h.hostTitle)}</h2><p>${t(h.host)}</p><p class="farewell">${t(h.closing)}</p></div>
 <div class="notes"><h2>${t(h.notesTitle)}</h2><ol>${h.notes.map((n,i)=>`<li><span>${two(i+1)}</span>${t(n)}</li>`).join('')}</ol></div></section>`}
 function page(p){

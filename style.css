@@ -43,11 +43,6 @@ body[data-page=stay] .mast{position:absolute;inset:0 0 auto;max-width:none;paddi
 .story h3{font:500 12px/1.6 var(--sans);letter-spacing:.06em;color:var(--mute);margin-bottom:16px;display:flex;align-items:center;gap:14px}
 .story h3::before{content:"";width:24px;height:1px;background:var(--ink)}
 .story p{max-width:34em}
-.detail{margin:72px calc(var(--gut) * -1) 0 0}
-.detail div{overflow:hidden;aspect-ratio:4/5;background:#ececec}.detail img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.detail figcaption{display:flex;gap:14px;font-size:11.5px;letter-spacing:.08em;color:var(--mute);margin-top:12px}
-.detail figcaption span{font-family:var(--display);color:var(--ink)}
-.beam{margin-top:48px}
 
 /* pages */
 .ph{padding-top:52px;padding-bottom:40px}
@@ -108,9 +103,6 @@ body{font-size:16.5px}
 .story{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;padding-top:128px;padding-bottom:96px}
 .welcome{grid-column:1/7;font-size:42px;line-height:1.35;margin:0}
 .lede{grid-column:8/12;align-self:end}
-.detail{grid-column:1/8;margin:120px 0 0}
-.detail div{aspect-ratio:5/4}.detail img{object-position:50% 45%}
-.beam{grid-column:9/13;align-self:end;margin:0 0 34px}
 .ph{padding-top:104px;padding-bottom:64px}
 .ph h1{font-size:64px;margin:40px 0 16px}
 .list{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
@@ -261,19 +253,6 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .sheet .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;border-top:1px solid var(--ink)}
 .sheet .keys dt{font:600 13px/1.35 var(--sans);background:#f3eee6;border-radius:8px;padding:5px 9px;margin:9px 0;justify-self:start;max-width:9.5em}
 .sheet .keys dd{font-size:14.5px;line-height:1.6;padding:9px 0;border-bottom:1px dashed var(--rule)}
-.ryang{margin:6px 0 40px;padding:22px 18px;background:#f8f4ec;border-radius:16px}
-.ryang h3{font:400 21px/1.4 var(--serif);margin-bottom:10px}
-.ryang p{font-size:15px;line-height:1.8}
-.rydia{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.rydia figure{margin:0;background:#fff;border-radius:12px;padding:10px 8px 8px;text-align:center;border:1.5px solid transparent}
-.rydia figure.on{border-color:#c08a5b}
-.ry{width:100%;height:auto;stroke:#5b4636;stroke-width:1.6}
-.ry .roof{stroke:#8a7766;stroke-width:2.2}.ry .beam{stroke-width:5.5;stroke:#6b4a33}.ry .beam2{stroke-width:3;stroke:#8b5e3c}.ry .post{stroke:#6b4a33;stroke-width:3}
-.ry circle{fill:#c98a52;stroke:#6b4a33;stroke-width:1.4}
-.rydia figcaption{font-size:13px;margin-top:4px;color:#5b4636}.rydia figure.on figcaption{font-weight:700;color:#8a4f24}
-.ryang .leg{font-size:12px;color:var(--mute);margin-top:8px}
-@media(min-width:900px){.ryang{max-width:760px;padding:28px 30px}}
-.ryph{margin:16px 0 4px}.ryph img{display:block;width:100%;height:auto;border-radius:12px}.ryph figcaption{font-size:13px;line-height:1.6;color:#6b5a4a;margin-top:8px}
 
 /* 이름표: 미쉐린 · 흑백요리사 · 아시아 50 베스트 바 · 한옥 숙소 추천 (v9k) */
 .bdg{display:flex;flex-wrap:wrap;gap:5px;margin:-1px 0 7px}
@@ -285,6 +264,36 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .bdg .b-hot{background:#fff0dc;color:#b45f06}
 .bdg .b-view{background:#e5f0fa;color:#2c6aa5}
 .tnote{margin:-2px 0 12px}
+/* good hanok: one white section, two numbered features (v010) */
+.arch{margin-top:76px;padding-top:30px;border-top:1px solid var(--ink)}
+.arch>h2{font:400 clamp(22px,6.9vw,26px)/1.45 var(--serif);letter-spacing:-.015em;margin-bottom:34px}
+.feats{display:grid;gap:56px}
+.feat{min-width:0}
+.arch:lang(ja),.arch:lang(zh){word-break:normal;line-break:strict}
+.feat figure{margin:0 0 22px}
+.fph{aspect-ratio:4/3;overflow:hidden;background:#ececec}
+.fph img{width:100%;height:100%;object-fit:cover}
+.feat figcaption{font-size:12.5px;line-height:1.6;letter-spacing:.02em;color:var(--mute);margin-top:10px}
+.feat h3{display:flex;align-items:baseline;gap:14px;font:400 20px/1.45 var(--serif);letter-spacing:-.01em;margin-bottom:12px}
+.feat h3 span{flex:none;font:400 13px/1 var(--display);letter-spacing:.1em;color:var(--mute)}
+.feat p{font-size:15px;line-height:1.8;max-width:34em}
+.rydia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rydia figure{margin:0;padding:16px 8px 12px;text-align:center;min-width:0}
+.rydia figure+figure{border-left:1px solid var(--rule)}
+.rydia figure.on{box-shadow:inset 0 2px 0 var(--ink)}
+.ry{width:100%;max-width:210px;height:auto;margin:0 auto;stroke:#a3a3a3;stroke-width:1.6}
+.ry .roof{stroke-width:2}.ry .post{stroke-width:2.6}.ry .beam{stroke-width:5}.ry .beam2{stroke-width:2.6}
+.ry circle{fill:#fff;stroke:#a3a3a3;stroke-width:1.4}
+.on .ry{stroke:#3b2e24}.on .ry .roof{stroke:#6b5a4c}.on .ry circle{fill:#b47a48;stroke:#3b2e24}
+.rydia figcaption{font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}
+.rydia figure.on figcaption{color:var(--ink);font-weight:600}
+.arch .leg{font-size:12px;line-height:1.6;color:var(--mute);margin-top:10px}
+@media(min-width:900px){
+.arch{margin-top:104px;padding-top:40px}
+.arch>h2{font-size:32px;margin-bottom:48px}
+.feats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
+.feat h3{font-size:22px}
+}
 /* Local dining photos */
 .food-shot button{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}
 .food-shot button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
