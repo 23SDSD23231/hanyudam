@@ -261,3 +261,15 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .sheet .keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;border-top:1px solid var(--ink)}
 .sheet .keys dt{font:600 13px/1.35 var(--sans);background:#f3eee6;border-radius:8px;padding:5px 9px;margin:9px 0;justify-self:start;max-width:9.5em}
 .sheet .keys dd{font-size:14.5px;line-height:1.6;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.ryang{margin:6px 0 40px;padding:22px 18px;background:#f8f4ec;border-radius:16px}
+.ryang h3{font:400 21px/1.4 var(--serif);margin-bottom:10px}
+.ryang p{font-size:15px;line-height:1.8}
+.rydia{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rydia figure{margin:0;background:#fff;border-radius:12px;padding:10px 8px 8px;text-align:center;border:1.5px solid transparent}
+.rydia figure.on{border-color:#c08a5b}
+.ry{width:100%;height:auto;stroke:#5b4636;stroke-width:1.6}
+.ry .roof{stroke:#8a7766;stroke-width:2.2}.ry .beam{stroke-width:5.5;stroke:#6b4a33}.ry .beam2{stroke-width:3;stroke:#8b5e3c}.ry .post{stroke:#6b4a33;stroke-width:3}
+.ry circle{fill:#c98a52;stroke:#6b4a33;stroke-width:1.4}
+.rydia figcaption{font-size:13px;margin-top:4px;color:#5b4636}.rydia figure.on figcaption{font-weight:700;color:#8a4f24}
+.ryang .leg{font-size:12px;color:var(--mute);margin-top:8px}
+@media(min-width:900px){.ryang{max-width:760px;padding:28px 30px}}

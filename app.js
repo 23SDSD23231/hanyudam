@@ -28,8 +28,13 @@ return `<section class="hero" aria-roledescription="carousel"><div class="slides
 <figure class="detail"><div><img loading="lazy" src="rafters.jpg" alt="${t(ui.plate)}"></div><figcaption><span>02</span>${t(ui.plate)}</figcaption></figure>
 <div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`+houseBlock()}
 function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 言語 · 语言</span></p><div>${LANG_NAMES.map((n,i)=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${n}</button>`).join('')}</div></div>`}
+function ryangBlock(r){if(!r)return ''
+const three='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M8 64 80 22l72 42"/><path class="post" d="M30 104V60M130 104V60M80 60V28"/><path class="beam" d="M18 60h124"/><circle cx="30" cy="55" r="5.5"/><circle cx="130" cy="55" r="5.5"/><circle cx="80" cy="25" r="5.5"/></svg>'
+const five='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M4 68 48 42 80 20l32 22 44 26"/><path class="post" d="M20 104V64M140 104V64M50 64V46M110 64V46M80 46V24"/><path class="beam" d="M10 64h140"/><path class="beam2" d="M40 46h80"/><circle cx="20" cy="59" r="5.5"/><circle cx="140" cy="59" r="5.5"/><circle cx="50" cy="41" r="5.5"/><circle cx="110" cy="41" r="5.5"/><circle cx="80" cy="20" r="5.5"/></svg>'
+return `<div class="ryang"><h3>${t(r.title)}</h3><p>${t(r.body)}</p><div class="rydia"><figure>${three}<figcaption>${t(r.three)}</figcaption></figure><figure class="on">${five}<figcaption>${t(r.five)}</figcaption></figure></div><p class="leg">${t(r.legend)}</p></div>`}
 function houseBlock(){const h=house
 return `<section class="house wrap"><p class="kick">${t(h.kicker)}</p><h2>${t(h.title)}</h2>${h.body.map(b=>`<p>${t(b)}</p>`).join('')}<p class="facts">${t(h.facts)}</p>
+${ryangBlock(h.ryang)}
 <ul class="rooms">${h.rooms.map(([img,n,d])=>`<li><figure><img loading="lazy" decoding="async" src="rooms/${img}.jpg" alt="${t(n)}" width="1000" height="667"></figure><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join('')}</ul>
 <div class="host"><h2>${t(h.hostTitle)}</h2><p>${t(h.host)}</p><p class="farewell">${t(h.closing)}</p></div>
 <div class="notes"><h2>${t(h.notesTitle)}</h2><ol>${h.notes.map((n,i)=>`<li><span>${two(i+1)}</span>${t(n)}</li>`).join('')}</ol></div></section>`}
