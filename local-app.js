@@ -1,6 +1,6 @@
 // 동네 산책 페이지: 그림지도(map.svg + 핀) · 목록 · 서울 여행. 지도 이동은 직접 구현했고 바깥 요청이 없다.
-const CAT_COL={eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2'}
-const CAT_ORDER=['way','eat','cafe','night','walk','view','course']
+const CAT_COL={eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2',trip:'#c4527c'}
+const CAT_ORDER=['way','eat','cafe','night','walk','view','trip','course']
 let ltab=0,lcat='all',lcam=null,lroute=null,lsel=null
 const NUM={};LOCAL.places.forEach((p,i)=>NUM[p.id]=i+1)
 const naver=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q)
@@ -32,13 +32,16 @@ function seochon(){
 <p class="osm">© OpenStreetMap</p></div>${chips()}</div>`
   return `<div class="lwrap">${map}<div class="llist"><p class="lintro wrap">${t(LOCAL.intro)}</p><p class="mapnote wrap">${t(LOCAL.maps)}</p>${CAT_ORDER.map(section).join('')}<p class="asof wrap">${t(LOCAL.asof)}</p></div></div>`}
 function credit(k){const c=GEO.credits[k];return c?`<small class="cr">Photo: <a href="${c.u}" target="_blank" rel="noopener">${c.a}</a> · ${c.l} · Wikimedia Commons</small>`:''}
+const bdg=p=>p.b&&p.b.length?`<p class="bdg">${p.b.map(k=>`<span class="b-${k}">${t(LOCAL.badges[k])}</span>`).join('')}</p>`:''
+const kname=p=>lang?`<p class="kn"><span>${t(LOCAL.ui.kname)}</span> <b lang="ko">${p.k}</b></p>`:''
 function walkMin(p){return p.up?t(LOCAL.ui.uphill):t(LOCAL.ui.walk).replace('{n}',GEO.places[p.id][2])}
 function section(c){
   const hide=lcat!=='all'&&lcat!==c?' hidden':''
   let body=''
   if(c==='way')body=LOCAL.ways.map(w=>{const r=GEO.routes[w.id];return `<article class="card way" id="pl-${w.id}"><p class="ch"><span class="tag" style="--c:#f08a24">${t(LOCAL.cats.way)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',r.min)} · ${r.m}m</span></p><h3>${t(w.title)}</h3><ol>${w.steps.map((s,i)=>`<li><span>${two(i+1)}</span>${t(s)}</li>`).join('')}</ol><p class="info">${t(w.tip)}</p><div class="act"><button onclick="lRoute('${w.id}')">${ico.map}${t(LOCAL.ui.route)}</button>${mapLinks(HOUSE_Q,HOUSE_Q)}</div></article>`}).join('')
   else if(c==='course')body=LOCAL.courses.map(o=>{const r=GEO.routes[o.id];return `<article class="card course" id="pl-${o.id}"><p class="ch"><span class="tag" style="--c:${CAT_COL.walk}">${t(LOCAL.cats.course)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',r.min)} · ${(r.m/1000).toFixed(1)}km</span></p><h3>${t(o.title)}</h3><p>${t(o.stops)}</p><p class="info">${t(o.note)}</p><div class="act"><button onclick="lRoute('${o.id}')">${ico.map}${t(LOCAL.ui.course)}</button></div></article>`}).join('')
-  else body=LOCAL.places.filter(p=>p.cat===c).map(p=>`<article class="card pl${lsel===p.id?' on':''}" id="pl-${p.id}" style="--c:${CAT_COL[c]}">${p.ph?`<figure><img loading="lazy" decoding="async" src="places/${p.ph}.jpg" alt="" width="720" height="480"></figure>${credit(p.ph)}`:''}<p class="ch"><span class="num">${NUM[p.id]}</span><span class="tag">${t(LOCAL.cats[c])}</span><span class="min">${walkMin(p)}</span></p><h3>${t(p.n)}</h3>${lang?`<p class="kn"><span>${t(LOCAL.ui.kname)}</span> <b lang="ko">${p.k}</b></p>`:''}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act"><button onclick="lPick('${p.id}',1)">${ico.map}${t(LOCAL.ui.map)}</button>${mapLinks(p.q||p.k,p.a?p.k+' 서울 종로구 '+p.a:p.k+' 서울')}</div></article>`).join('')
+  else if(c==='trip')body=`<p class="info tnote">${t(LOCAL.ui.tripNote)}</p>`+LOCAL.trip.map(p=>`<article class="card pl trip" id="tr-${p.id}" style="--c:${CAT_COL.trip}"><p class="ch"><span class="tag">${t(LOCAL.cats.trip)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',p.w)}</span></p>${bdg(p)}<h3>${t(p.n)}</h3>${kname(p)}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act">${mapLinks(p.q||p.k,p.k+' 서울')}</div></article>`).join('')
+  else body=LOCAL.places.filter(p=>p.cat===c).map(p=>`<article class="card pl${lsel===p.id?' on':''}" id="pl-${p.id}" style="--c:${CAT_COL[c]}">${p.ph?`<figure><img loading="lazy" decoding="async" src="places/${p.ph}.jpg" alt="" width="720" height="480"></figure>${credit(p.ph)}`:''}<p class="ch"><span class="num">${NUM[p.id]}</span><span class="tag">${t(LOCAL.cats[c])}</span><span class="min">${walkMin(p)}</span></p>${bdg(p)}<h3>${t(p.n)}</h3>${kname(p)}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act"><button onclick="lPick('${p.id}',1)">${ico.map}${t(LOCAL.ui.map)}</button>${mapLinks(p.q||p.k,p.a?p.k+' 서울 종로구 '+p.a:p.k+' 서울')}</div></article>`).join('')
   return `<section class="lsec wrap" data-cat="${c}"${hide}><h2><i style="--c:${CAT_COL[c]||(c==='course'?CAT_COL.walk:'#f08a24')}"></i>${t(LOCAL.cats[c])}</h2>${body}</section>`}
 function seoul(){
   return `<p class="lintro wrap">${t(LOCAL.seoulIntro)}</p><p class="mapnote wrap">${t(LOCAL.maps)}</p><nav class="gnav wrap">${LOCAL.groups.map(([g,s])=>`<a href="#local" onclick="event.preventDefault();document.getElementById('g-${g}').scrollIntoView({behavior:'smooth'})">${t(s)}</a>`).join('')}</nav>`+
@@ -47,8 +50,8 @@ function lTab(i){ltab=i;render();scrollTo(0,0)}
 function hideBubble(){lsel=null;if(MAP.bubble)MAP.bubble.hidden=true;document.querySelectorAll('.pin.on,.card.on').forEach(e=>e.classList.remove('on'))}
 function lCat(c){lcat=c;hideBubble();document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`lCat('${c}')`))
   document.querySelectorAll('.lsec').forEach(s=>s.hidden=c!=='all'&&s.dataset.cat!==c)
-  document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('dim',c!=='all'&&c!=='way'&&c!=='course'&&p.dataset.cat!==c))
-  if(c==='way')lRoute('station',true);else if(c==='course')lRoute('loopA',true);else{drawRoute(null);const ids=LOCAL.places.filter(p=>c==='all'||p.cat===c).map(p=>p.id);fitIds(ids)}
+  document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('dim',c!=='all'&&c!=='way'&&c!=='course'&&c!=='trip'&&p.dataset.cat!==c))
+  if(c==='way')lRoute('station',true);else if(c==='course')lRoute('loopA',true);else if(c==='trip')drawRoute(null);else{drawRoute(null);const ids=LOCAL.places.filter(p=>c==='all'||p.cat===c).map(p=>p.id);fitIds(ids)}
   const first=document.querySelector('.lsec:not([hidden])');if(first)first.scrollIntoView({behavior:'smooth',block:'start'})}
 // ---- map camera ----
 const MAP={}
@@ -89,22 +92,22 @@ const PRI={view:0,eat:1,night:2,cafe:3,walk:4}
 function layoutLabels(){
   if(!MAP.stage||!MAP.stage.isConnected)return
   const z=lcam.z,pins=[...MAP.stage.querySelectorAll('.pin')],boxes=[],hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h
-  const [hx,hy]=GEO.house;boxes.push({x:hx*z-36,y:hy*z-80,w:72,h:82})
+  const [hx,hy]=GEO.house,hs=MAP.stage.querySelector('.home span'),hw=Math.max(80,(hs?hs.offsetWidth:0)+8);boxes.push({x:hx*z-hw/2,y:hy*z-97,w:hw,h:99})
   const vis=pins.filter(p=>!p.classList.contains('dim'))
   vis.forEach(p=>{const x=+p.dataset.x*z,y=+p.dataset.y*z,s=p.classList.contains('view')?36:30;boxes.push({x:x-s/2,y:y-s*1.2,w:s,h:s*1.1})})
   const order=vis.map(p=>({p,x:+p.dataset.x*z,y:+p.dataset.y*z,pr:PRI[p.dataset.cat]??5})).sort((a,b)=>a.pr-b.pr||Math.hypot(a.x-hx*z,a.y-hy*z)-Math.hypot(b.x-hx*z,b.y-hy*z))
   pins.forEach(p=>p.classList.remove('lr','ll','lt','lb'))
-  if(z<.5&&false)return
-  for(const o of order){const em=o.p.querySelector('em'),w=em.offsetWidth+2,h=20,s=o.p.classList.contains('view')?36:30
+  MAP.stage.classList.add('meas');const size=new Map(vis.map(p=>{const e=p.querySelector('em');return [p,[e.offsetWidth,e.offsetHeight]]}));MAP.stage.classList.remove('meas')
+  for(const o of order){const [w0,h0]=size.get(o.p),w=w0+2,h=h0+2,s=o.p.classList.contains('view')?36:30,top=o.y-s*1.21-2
     if(z<.42&&o.pr>0)continue
-    const c=[['lr',o.x+s/2+2,o.y-s*.62-h/2],['ll',o.x-s/2-2-w,o.y-s*.62-h/2],['lt',o.x-w/2,o.y-s*1.25-h],['lb',o.x-w/2,o.y+3]]
+    const c=[['lr',o.x+s/2+1,top],['ll',o.x-s/2-1-w,top],['lt',o.x-w/2,o.y-s*1.21-5-h],['lb',o.x-w/2,o.y+2]]
     for(const [cls,x,y] of c){const b={x,y,w,h};if(!boxes.some(q=>hit(b,q))){o.p.classList.add(cls);boxes.push(b);break}}}}
 function fly(x,y,z){lcam.x=x;lcam.y=y;if(z)lcam.z=z;apply(true)}
 function lZoom(k){zoomAt(k,MAP.vw/2,MAP.vh/2);apply(true)}
 function lHome(){const [hx,hy]=GEO.house;fly(hx,hy,Math.max(lcam.z,1.2))}
 function lFit(){fly(GEO.w/2,GEO.h/2,MAP.zmin)}
 function fitPts(pts,anim=true){if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
-  const z=Math.min(MAP.zmax*.6,(MAP.vw-70)/Math.max(60,x1-x0),(MAP.vh-90)/Math.max(60,y1-y0));lcam={x:(x0+x1)/2,y:(y0+y1)/2+10/Math.max(z,.1),z};apply(anim)}
+  const z=Math.min(MAP.zmax*.6,(MAP.vw-70)/Math.max(60,x1-x0),(MAP.vh-150)/Math.max(60,y1-y0));lcam={x:(x0+x1)/2,y:(y0+y1)/2-35/Math.max(z,.1),z};apply(anim)}
 function fitIds(ids){fitPts([...ids.map(i=>GEO.places[i]),GEO.house])}
 function lPick(id,fromCard){
   lsel=id;document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.id===id))
