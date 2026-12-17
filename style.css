@@ -273,3 +273,4 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .rydia figcaption{font-size:13px;margin-top:4px;color:#5b4636}.rydia figure.on figcaption{font-weight:700;color:#8a4f24}
 .ryang .leg{font-size:12px;color:var(--mute);margin-top:8px}
 @media(min-width:900px){.ryang{max-width:760px;padding:28px 30px}}
+.ryph{margin:16px 0 4px}.ryph img{display:block;width:100%;height:auto;border-radius:12px}.ryph figcaption{font-size:13px;line-height:1.6;color:#6b5a4a;margin-top:8px}
