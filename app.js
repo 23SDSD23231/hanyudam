@@ -13,7 +13,7 @@ welcome:'한유담에 오신 걸 환영합니다|Welcome to Hanyudam|ハニュ�
 alt:['창가의 긴 탁자와 종이 조명|The long table and paper pendant by the windows|窓辺の長いテーブルと紙の照明|窗边的长桌与纸灯','대들보와 서까래 아래 주방|The kitchen beneath beams and rafters|梁と垂木の下の台所|梁与椽下的厨房','올려다본 대들보와 둥근 서까래|Looking up at the beams and round rafters|見上げた梁と丸い垂木|仰望大梁与圆椽'],
 plate:'대들보와 서까래|Beam and rafters|梁と垂木|梁与椽',
 prev:'이전 사진|Previous photo|前の写真|上一张',next:'다음 사진|Next photo|次の写真|下一张',
-map:'지도|Map|地図|地图',listen:'설명 듣기|Listen|音声案内|播放讲解',stop:'정지|Stop|停止|停止',
+map:'네이버 지도|Naver Map|NAVER地図|Naver地图',gmap:'구글 지도|Google Maps|Googleマップ|谷歌地图',keys:'버튼 설명|What the buttons do|ボタンの説明|按钮说明',listen:'설명 듣기|Listen|音声案内|播放讲解',stop:'정지|Stop|停止|停止',
 demo:'시안 · 이용 정보는 예시입니다.|Preview · Sample information|見本・仮の情報です|样稿 · 示例信息',
 demoItem:'예시 안내 · 실제 제품과 다를 수 있어요.|Example only|説明例です|示例说明',
 fail:'이 기기에서 음성을 재생할 수 없습니다.|Audio unavailable|音声を再生できません|无法播放'}
@@ -37,7 +37,7 @@ function page(p){
 if(p===2)return localPage()
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
 const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${device(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
-sections[p].map(([a,b,url],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}</div></li>`)
+sections[p].map(([a,b,url,gurl],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}${gurl?`<a href="${gurl}" target="_blank" rel="noopener">${t(ui.gmap)} ${arrow(1)}</a>`:''}</div></li>`)
 return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}</ul>`}
 function render(){
 let p=pages.indexOf(location.hash.slice(1));if(p<0)p=0
@@ -56,8 +56,8 @@ box.addEventListener('pointerdown',e=>x0=e.clientX)
 box.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);else if(e.pointerType!=='mouse')go(1)})
 box.addEventListener('pointercancel',()=>x0=null)}
 function detail(i){
-const [a,b,c]=items[i].map(t)
-modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol><button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+const [a,b,c]=items[i].slice(0,3).map(t),keys=items[i][3]
+modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
 modal.showModal()
 const v=$('#voice');let on=false
 const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}
