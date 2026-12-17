@@ -1,6 +1,6 @@
 // 동네 산책 페이지: 그림지도(map.svg + 핀) · 목록 · 서울 여행. 지도 이동은 직접 구현했고 바깥 요청이 없다.
-const CAT_COL={shop:'#285c76',pharmacy:'#187052',eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2',trip:'#c4527c'}
-const CAT_ORDER=['way','shop','pharmacy','eat','cafe','night','walk','view','trip','course']
+const CAT_COL={amenities:'#346261',shop:'#285c76',pharmacy:'#187052',eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2',trip:'#c4527c'}
+const CAT_ORDER=['way','eat','cafe','night','walk','view','amenities','trip','course']
 let ltab=0,lcat='all',lcam=null,lroute=null,lsel=null
 const NUM={};LOCAL.places.forEach((p,i)=>NUM[p.id]=i+1)
 const naver=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q)
@@ -24,7 +24,7 @@ function localPage(){
 function chips(){return `<div class="chips" role="group">${['all',...CAT_ORDER].map(c=>`<button aria-pressed="${lcat===c}" onclick="lCat('${c}')" style="--c:${CAT_COL[c]||'var(--ink)'}">${c==='all'?t(LOCAL.ui.all):t(LOCAL.cats[c])}</button>`).join('')}</div>`}
 function seochon(){
   const W=GEO.w,H=GEO.h
-  const pins=LOCAL.places.map(p=>{const [x,y]=GEO.places[p.id];return `<button class="pin ${p.cat}" data-id="${p.id}" data-cat="${p.cat}" data-x="${x}" data-y="${y}" style="left:${x}px;top:${y}px;--c:${CAT_COL[p.cat]}" onclick="lPick('${p.id}')" aria-label="${NUM[p.id]}. ${t(p.n).replace(/"/g,'')}"><span>${glyph(p.cat)}</span><em>${t(p.s||p.n).split(' (')[0]}</em></button>`}).join('')
+  const pins=LOCAL.places.map(p=>{const [x,y]=GEO.places[p.id];return `<button class="pin ${p.cat}" data-id="${p.id}" data-cat="${p.cat}" data-x="${x}" data-y="${y}" style="left:${x}px;top:${y}px;--c:${CAT_COL[p.kind || p.cat]}" onclick="lPick('${p.id}')" aria-label="${NUM[p.id]}. ${t(p.n).replace(/"/g,'')}"><span>${glyph(p.kind || p.cat)}</span><em>${t(p.s||p.n).split(' (')[0]}</em></button>`}).join('')
   const labs=LOCAL.labels.map((l,i)=>{const [x,y]=GEO.labels[i];return `<span class="lbl ${l[3]}" style="left:${x}px;top:${y}px">${l[3]==='station'?'<b>3</b>':''}${t(l[0])}</span>`}).join('')
   const [hx,hy]=GEO.house
   const map=`<div class="mapwrap"><div class="map" id="map"><div class="stage" style="width:${W}px;height:${H}px"><img src="map.svg" width="${W}" height="${H}" alt="" draggable="false"><svg class="routes" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"></svg>${labs}${pins}<div class="home" style="left:${hx}px;top:${hy}px"><span>${t('한유담|Hanyudam|ハニュダム|Hanyudam')}</span>${HANOK}</div><div class="bubble" hidden></div></div>
@@ -57,7 +57,7 @@ function section(c){
   if(c==='way')body=LOCAL.ways.map(w=>{const r=GEO.routes[w.id];return `<article class="card way" id="pl-${w.id}"><p class="ch"><span class="tag" style="--c:#f08a24">${t(LOCAL.cats.way)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',r.min)} · ${r.m}m</span></p><h3>${t(w.title)}</h3><ol>${w.steps.map((s,i)=>`<li><span>${two(i+1)}</span>${t(s)}</li>`).join('')}</ol><p class="info">${t(w.tip)}</p><div class="act"><button onclick="lRoute('${w.id}')">${ico.map}${t(LOCAL.ui.route)}</button>${mapLinks(HOUSE_Q,HOUSE_Q)}</div></article>`}).join('')
   else if(c==='course')body=LOCAL.courses.map(o=>{const r=GEO.routes[o.id];return `<article class="card course" id="pl-${o.id}"><p class="ch"><span class="tag" style="--c:${CAT_COL.walk}">${t(LOCAL.cats.course)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',r.min)} · ${(r.m/1000).toFixed(1)}km</span></p><h3>${t(o.title)}</h3><p>${t(o.stops)}</p><p class="info">${t(o.note)}</p><div class="act"><button onclick="lRoute('${o.id}')">${ico.map}${t(LOCAL.ui.course)}</button></div></article>`}).join('')
   else if(c==='trip')body=`<p class="info tnote">${t(LOCAL.ui.tripNote)}</p>`+LOCAL.trip.map(p=>`<article class="card pl trip" id="tr-${p.id}" style="--c:${CAT_COL.trip}">${LOCAL.food?.[p.id]?dishPhoto(p):''}<p class="ch"><span class="tag">${t(LOCAL.cats.trip)}</span><span class="min">${t(LOCAL.ui.walk).replace('{n}',p.w)}</span></p>${bdg(p)}<h3>${t(p.n)}</h3>${kname(p)}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act">${mapLinks(p.q||p.k,p.k+' 서울')}</div></article>`).join('')
-  else body=LOCAL.places.filter(p=>p.cat===c).map(p=>`<article class="card pl${lsel===p.id?' on':''}" id="pl-${p.id}" style="--c:${CAT_COL[c]}">${LOCAL.food?.[p.id]?dishPhoto(p):p.ph?`<figure><img loading="lazy" decoding="async" src="places/${p.ph}.jpg" alt="" width="720" height="480"></figure>${credit(p.ph)}`:''}<p class="ch"><span class="num">${NUM[p.id]}</span><span class="tag">${t(LOCAL.cats[c])}</span><span class="min">${walkMin(p)}</span></p>${bdg(p)}<h3>${t(p.n)}</h3>${kname(p)}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act"><button onclick="lPick('${p.id}',1)">${ico.map}${t(LOCAL.ui.map)}</button>${mapLinks(p.q||p.k,p.a?p.k+' 서울 종로구 '+p.a:p.k+' 서울')}</div></article>`).join('')
+  else body=LOCAL.places.filter(p=>p.cat===c).map(p=>`<article class="card pl${lsel===p.id?' on':''}" id="pl-${p.id}" style="--c:${CAT_COL[p.kind || p.cat]}">${LOCAL.food?.[p.id]?dishPhoto(p):p.ph?`<figure><img loading="lazy" decoding="async" src="places/${p.ph}.jpg" alt="" width="720" height="480"></figure>${credit(p.ph)}`:''}<p class="ch"><span class="num">${NUM[p.id]}</span><span class="tag">${t(LOCAL.cats[p.kind || p.cat])}</span><span class="min">${walkMin(p)}</span></p>${bdg(p)}<h3>${t(p.n)}</h3>${kname(p)}<p>${t(p.d)}</p><p class="info">${t(p.i)}</p><div class="act"><button onclick="lPick('${p.id}',1)">${ico.map}${t(LOCAL.ui.map)}</button>${mapLinks(p.q||p.k,p.a?p.k+' 서울 종로구 '+p.a:p.k+' 서울')}</div></article>`).join('')
   return `<section class="lsec wrap" data-cat="${c}"${hide}><h2><i style="--c:${CAT_COL[c]||(c==='course'?CAT_COL.walk:'#f08a24')}"></i>${t(LOCAL.cats[c])}</h2>${body}</section>`}
 function seoul(){
   return `<p class="lintro wrap">${t(LOCAL.seoulIntro)}</p><p class="mapnote wrap">${t(LOCAL.maps)}</p><nav class="gnav wrap">${LOCAL.groups.map(([g,s])=>`<a href="#local" onclick="event.preventDefault();document.getElementById('g-${g}').scrollIntoView({behavior:'smooth'})">${t(s)}</a>`).join('')}</nav>`+
@@ -104,7 +104,7 @@ function apply(anim){
   MAP.box.dataset.zoom=c.z<.45?'far':c.z<1.1?'mid':'near'
   if(!MAP.lz||Math.abs(MAP.lz-c.z)/c.z>.03){MAP.lz=c.z;clearTimeout(MAP.lt);MAP.lt=setTimeout(layoutLabels,anim?620:30)}}
 // Name tags beside the pins: views first, then food, then the rest; a tag is hidden when it would overlap another tag or pin.
-const PRI={shop:1,pharmacy:1,view:0,eat:1,night:2,cafe:3,walk:4}
+const PRI={view:0,amenities:1,eat:1,night:2,cafe:3,walk:4}
 function layoutLabels(){
   if(!MAP.stage||!MAP.stage.isConnected)return
   const z=lcam.z,pins=[...MAP.stage.querySelectorAll('.pin')],boxes=[],hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h
@@ -134,7 +134,7 @@ function lPick(id,fromCard){
   else if(fromCard)document.getElementById('map').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function lCatSilent(){document.querySelectorAll('.lsec').forEach(s=>s.hidden=false);document.querySelectorAll('.pin').forEach(p=>p.classList.remove('dim'));document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')==="lCat('all')"))}
 function showBubble(id){const p=LOCAL.places.find(q=>q.id===id),b=MAP.bubble;if(!p||!b)return;const [x,y]=GEO.places[id]
-  b.hidden=false;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--c',CAT_COL[p.cat]);b.innerHTML=`<b>${NUM[id]}</b>${t(p.n).split(' (')[0]}<small>${walkMin(p)}</small>`}
+  b.hidden=false;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--c',CAT_COL[p.kind || p.cat]);b.innerHTML=`<b>${NUM[id]}</b>${t(p.n).split(' (')[0]}<small>${walkMin(p)}</small>`}
 function drawRoute(id,anim=true){
   lroute=id;const g=MAP.box&&MAP.box.querySelector('.routes');if(!g)return
   if(!id){g.innerHTML='';return}
