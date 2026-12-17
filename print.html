@@ -11,12 +11,12 @@ input{width:min(360px,100%);padding:11px 12px;border:1px solid var(--ink);border
 form button{padding:11px 18px;border:1px solid var(--ink);background:#fff;font:inherit;cursor:pointer}form button:first-of-type{background:var(--ink);color:#fff}
 .sheet{position:relative;background:#fff;width:210mm;height:297mm;margin:0 auto 14px;padding:14mm 16mm 13mm;overflow:hidden;break-after:page;display:flex;flex-direction:column}
 .sheet:last-of-type{break-after:auto}
-.mast{display:flex;justify-content:space-between;align-items:center;height:9mm}
+.mast{display:flex;justify-content:space-between;align-items:center;height:15mm}
 .brand{display:flex;align-items:center;gap:3.2mm}
-.brand svg{width:16mm;height:6.4mm}
+.brand svg{width:21.5mm;height:auto;stroke:none}
 .tr{font:500 6.6pt/1 var(--sans);letter-spacing:.42em}
 .folio{font:400 7.6pt/1 var(--display);letter-spacing:.14em}
-.photo{margin:7mm -16mm 0;height:142mm;width:210mm;object-fit:cover;object-position:33% 50%;display:block}
+.photo{margin:5mm -16mm 0;height:138mm;width:210mm;object-fit:cover;object-position:33% 50%;display:block}
 .title{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm}
 .title h1{font:400 74pt/.86 var(--display);letter-spacing:-.03em;margin-left:-1.2mm}
 .title .tr{padding-bottom:2.4mm}
@@ -28,7 +28,7 @@ form button{padding:11px 18px;border:1px solid var(--ink);background:#fff;font:i
 .fields dt{font:500 6.4pt/1.6 var(--sans);letter-spacing:.24em;color:var(--mute)}
 .fields dd{font-size:9.6pt}
 .foot{display:flex;justify-content:space-between;margin-top:5mm;font-size:7.6pt;color:var(--mute)}
-.head{margin-top:13mm;display:grid;grid-template-columns:1fr 64mm;align-items:end;gap:10mm}
+.head{margin-top:7mm;display:grid;grid-template-columns:1fr 64mm;align-items:end;gap:10mm}
 .head h1{font:400 30pt/1.25 var(--serif);letter-spacing:-.03em;margin-top:5mm}
 .head p{color:var(--mute);font-size:9pt}
 .qr{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:1;margin-top:12mm}
@@ -50,7 +50,7 @@ form button{padding:11px 18px;border:1px solid var(--ink);background:#fff;font:i
 </style>
 <form><input aria-label="배포 주소" type="url" placeholder="https://숙소의 실제 배포 주소/" required><button>QR 만들기</button><button type="button" onclick="print()">인쇄 / PDF</button></form>
 <section class="sheet">
-<header class="mast"><div class="brand"><svg-mark></svg-mark><span class="tr">HANYUDAM</span></div><span class="folio">GUEST GUIDE　01 / 02</span></header>
+<header class="mast"><div class="brand"><svg-mark></svg-mark></div><span class="folio">GUEST GUIDE　01 / 02</span></header>
 <img class="photo" src="table.jpg" alt="">
 <div class="title"><h1>Hanyudam</h1><span class="tr">SEOCHON, SEOUL</span></div>
 <div class="welcome"><h2>한유담에 오신 걸<br>환영합니다</h2><div><p>창가의 긴 탁자에 앉아 차 한 잔을 따라 보세요. 잔을 비울 즈음이면, 바닥에 드리운 창살 그림자가 처음과는 조금 다른 자리에 있을 거예요.</p><p>굵은 대들보와 서까래 아래에서 천천히, 편안히 쉬어 가시길 바랍니다.</p></div></div>
@@ -58,7 +58,7 @@ form button{padding:11px 18px;border:1px solid var(--ink);background:#fff;font:i
 <div class="foot"><span>뒷면에서 필요한 안내를 골라 휴대폰 카메라로 비춰 주세요.</span><aside></aside></div>
 </section>
 <section class="sheet">
-<header class="mast"><div class="brand"><svg-mark></svg-mark><span class="tr">HANYUDAM</span></div><span class="folio">GUEST GUIDE　02 / 02</span></header>
+<header class="mast"><div class="brand"><svg-mark></svg-mark></div><span class="folio">GUEST GUIDE　02 / 02</span></header>
 <div class="head"><h1>머무는 동안<br>필요한 것들</h1><p>휴대폰 카메라로 QR을 비추고 화면에 뜨는 링크를 눌러 주세요. 네 가지 안내는 한국어, English, 日本語, 中文으로 볼 수 있습니다.</p></div>
 <main class="qr"></main>
 <div class="rules"><p>한옥 안에서는 금연입니다. 밤 10시 이후에는 조용히 쉬어 주세요.<br>퇴실 전에는 에어컨과 조명을 끄고 대문을 잠가 주세요.</p><aside></aside></div>
