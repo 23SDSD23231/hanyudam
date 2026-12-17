@@ -1,5 +1,15 @@
-﻿const name='hanyudam-v13-amenities'
-self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg'])))
+﻿const name='hanyudam-v14-amenities'
+const guideFiles=['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg']
+
+self.oninstall=event=>event.waitUntil((async()=>{
+  const cache=await caches.open(name)
+  const requests=guideFiles.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'}))
+  await cache.addAll(requests)
+  await self.skipWaiting()
+})())
+
+self.onactivate=event=>event.waitUntil(self.clients.claim())
+
 self.onfetch=e=>{
  const r=e.request,url=new URL(r.url)
  if(r.method!=='GET'||url.origin!==location.origin||url.pathname.endsWith('/print.html'))return

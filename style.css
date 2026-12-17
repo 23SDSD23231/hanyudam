@@ -242,7 +242,7 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .lwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 40px;max-width:1280px;margin:0 auto;padding-inline:var(--gut);align-items:start}
 .mapwrap{height:calc(100vh - 74px);display:flex;flex-direction:column;padding:0 0 10px;box-shadow:none}
 .map{height:auto;flex:1;min-height:0;max-height:none;border:1px solid var(--rule);border-radius:16px}
-.chips{padding-inline:0}
+.chips{padding-inline:0;flex-wrap:wrap;overflow:visible}
 .llist .wrap{padding-inline:0}
 .card{scroll-margin-top:24px}
 .sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
