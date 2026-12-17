@@ -1,0 +1,63 @@
+const $=q=>document.querySelector(q),main=$('main'),modal=$('dialog'),langs=['ko-KR','en-US','ja-JP','zh-CN']
+let lang=0,slide=0
+try{lang=Number(localStorage.lang)||0}catch{}
+$('select').selectedIndex=lang
+$('.brand').innerHTML=mark()+'<span>HANYUDAM</span>'
+const t=s=>s.split('|')[lang]||s.split('|')[0]
+const en=['OUR HANOK','HOUSE MANUAL','NEIGHBOURHOOD','GUEST GUIDE']
+const ui={
+welcome:'한유담에 오신 걸 환영합니다|Welcome to Hanyudam|ハニュダムへようこそ|欢迎来到韩屋',
+alt:['창가의 긴 탁자와 종이 조명|The long table and paper pendant by the windows|窓辺の長いテーブルと紙の照明|窗边的长桌与纸灯','대들보와 서까래 아래 주방|The kitchen beneath beams and rafters|梁と垂木の下の台所|梁与椽下的厨房','올려다본 대들보와 둥근 서까래|Looking up at the beams and round rafters|見上げた梁と丸い垂木|仰望大梁与圆椽'],
+plate:'대들보와 서까래|Beam and rafters|梁と垂木|梁与椽',
+prev:'이전 사진|Previous photo|前の写真|上一张',next:'다음 사진|Next photo|次の写真|下一张',
+map:'지도|Map|地図|地图',listen:'설명 듣기|Listen|音声案内|播放讲解',stop:'정지|Stop|停止|停止',
+demo:'시안 · 이용 정보는 예시입니다.|Preview · Sample information|見本・仮の情報です|样稿 · 示例信息',
+demoItem:'예시 안내 · 실제 제품과 다를 수 있어요.|Example only|説明例です|示例说明',
+fail:'이 기기에서 음성을 재생할 수 없습니다.|Audio unavailable|音声を再生できません|无法播放'}
+const two=n=>String(n).padStart(2,'0')
+function home(){
+const s=sections[0]
+return `<section class="hero" aria-roledescription="carousel"><div class="slides"><img class="on" src="table.jpg" alt="${t(ui.alt[0])}" fetchpriority="high"><img data-src="light.jpg" alt="${t(ui.alt[1])}"><img data-src="beams.jpg" alt="${t(ui.alt[2])}"></div>
+<div class="cap"><h1 translate="no">Hanyudam</h1><p translate="no">SEOCHON, SEOUL</p></div>
+<div class="ctl"><button class="prev" aria-label="${t(ui.prev)}">${arrow(-1)}</button><span class="count" aria-live="polite">01 / 03</span><button class="next" aria-label="${t(ui.next)}">${arrow(1)}</button></div></section>
+<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
+<div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div>
+<figure class="detail"><div><img loading="lazy" src="rafters.jpg" alt="${t(ui.plate)}"></div><figcaption><span>02</span>${t(ui.plate)}</figcaption></figure>
+<div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`}
+function page(p){
+const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
+const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${device(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
+sections[p].map(([a,b,url],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}</div></li>`)
+return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}</ul>`}
+function render(){
+let p=pages.indexOf(location.hash.slice(1));if(p<0)p=0
+document.documentElement.lang=langs[lang];document.body.dataset.page=pages[p]
+$('nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${t(labels[i])}</a>`).join('')
+main.innerHTML=(p===0?home():page(p))+`<footer class="wrap">${config.contact?`<a href="tel:${config.contact}">${config.contact}</a>`:''}${config.demo?`<span>${t(ui.demo)}</span>`:''}</footer>`
+if(p===0)carousel()}
+function carousel(){
+const imgs=[...document.querySelectorAll('.slides img')],count=$('.count')
+const go=d=>{slide=(slide+d+imgs.length)%imgs.length;const im=imgs[slide];if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}
+imgs.forEach((m,i)=>m.classList.toggle('on',i===slide));count.textContent=`${two(slide+1)} / ${two(imgs.length)}`}
+slide=0;$('.prev').onclick=()=>go(-1);$('.next').onclick=()=>go(1)
+let x0=null;const box=$('.slides')
+box.addEventListener('pointerdown',e=>x0=e.clientX)
+box.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);else if(e.pointerType!=='mouse')go(1)})
+box.addEventListener('pointercancel',()=>x0=null)}
+function detail(i){
+const [a,b,c]=items[i].map(t)
+modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol><button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+modal.showModal()
+const v=$('#voice');let on=false
+const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}
+v.onclick=()=>{
+if(!window.speechSynthesis)return fail()
+if(on){speechSynthesis.cancel();return idle()}
+const u=new SpeechSynthesisUtterance(a+'. '+c.replaceAll('/',' '));u.lang=langs[lang];u.onend=idle;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()}
+on=true;v.textContent=t(ui.stop);speechSynthesis.speak(u)}}
+modal.onclose=()=>window.speechSynthesis?.cancel()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+$('select').onchange=e=>{lang=e.target.selectedIndex;try{localStorage.lang=lang}catch{}render()}
+onhashchange=()=>{if(modal.open)modal.close();render();scrollTo(0,0)}
+render()
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})

@@ -1,0 +1,82 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한유담 · 인쇄 안내서</title><link rel="stylesheet" href="fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+:root{--ink:#141414;--rule:#bdbdbd;--mute:#6b6b6b;--display:"Bodoni Moda",Didot,serif;--serif:"Noto Serif KR","Bodoni Moda",serif;--sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html,body{background:#ececec}
+body{color:var(--ink);font:9.6pt/1.8 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+svg{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}svg *{vector-effect:non-scaling-stroke}
+form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:20px;font:14px var(--sans)}
+input{width:min(360px,100%);padding:11px 12px;border:1px solid var(--ink);border-radius:0;font:inherit}
+form button{padding:11px 18px;border:1px solid var(--ink);background:#fff;font:inherit;cursor:pointer}form button:first-of-type{background:var(--ink);color:#fff}
+.sheet{position:relative;background:#fff;width:210mm;height:297mm;margin:0 auto 14px;padding:14mm 16mm 13mm;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.sheet:last-of-type{break-after:auto}
+.mast{display:flex;justify-content:space-between;align-items:center;height:9mm}
+.brand{display:flex;align-items:center;gap:3.2mm}
+.brand svg{width:16mm;height:6.4mm}
+.tr{font:500 6.6pt/1 var(--sans);letter-spacing:.42em}
+.folio{font:400 7.6pt/1 var(--display);letter-spacing:.14em}
+.photo{margin:7mm -16mm 0;height:142mm;width:210mm;object-fit:cover;object-position:33% 50%;display:block}
+.title{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm}
+.title h1{font:400 74pt/.86 var(--display);letter-spacing:-.03em;margin-left:-1.2mm}
+.title .tr{padding-bottom:2.4mm}
+.welcome{display:grid;grid-template-columns:72mm 1fr;gap:10mm;margin-top:11mm}
+.welcome h2{font:400 17pt/1.45 var(--serif);letter-spacing:-.02em}
+.welcome p+p{margin-top:2.4mm}
+.fields{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:10mm}
+.fields div{display:grid;grid-template-columns:19mm 1fr;align-items:end;border-bottom:.6pt solid var(--rule);padding:3.2mm 0 1.6mm;min-height:10mm}
+.fields dt{font:500 6.4pt/1.6 var(--sans);letter-spacing:.24em;color:var(--mute)}
+.fields dd{font-size:9.6pt}
+.foot{display:flex;justify-content:space-between;margin-top:5mm;font-size:7.6pt;color:var(--mute)}
+.head{margin-top:13mm;display:grid;grid-template-columns:1fr 64mm;align-items:end;gap:10mm}
+.head h1{font:400 30pt/1.25 var(--serif);letter-spacing:-.03em;margin-top:5mm}
+.head p{color:var(--mute);font-size:9pt}
+.qr{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:1;margin-top:12mm}
+.qr::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.6pt solid var(--rule)}
+.qr::after{content:"";position:absolute;top:50%;left:0;right:0;border-top:.6pt solid var(--rule)}
+.cell{padding:7mm 8mm;display:flex;flex-direction:column;align-items:flex-start}
+.cell:nth-child(odd){padding-left:0}.cell:nth-child(even){padding-right:0;padding-left:10mm}
+.cell .n{font:400 9pt/1 var(--display);letter-spacing:.14em}
+.code{width:37mm;height:37mm;margin:5mm 0 5mm -1.6mm;position:relative;display:grid;place-items:center}
+.code>svg{width:100%;height:100%}.code>svg:not(.ghost){stroke:none}
+.ghost{position:absolute;inset:0;color:#c4c4c4}
+.code small{font:7pt/1.5 var(--sans);letter-spacing:.06em;color:#9a9a9a;text-align:center}
+.cell h2{font:400 15pt/1.35 var(--serif);letter-spacing:-.02em}
+.cell .en{font:500 6.2pt/1 var(--sans);letter-spacing:.36em;color:var(--mute);margin:2.4mm 0 2.6mm}
+.cell .d{font-size:8.8pt;color:var(--ink)}
+.rules{border-top:.6pt solid var(--ink);padding-top:4mm;display:grid;grid-template-columns:1fr auto;gap:10mm;font-size:8.8pt}
+.rules aside{font-size:7.6pt;color:var(--mute);align-self:end}
+@media print{html,body{background:#fff}form{display:none}.sheet{margin:0}}
+</style>
+<form><input aria-label="배포 주소" type="url" placeholder="https://숙소의 실제 배포 주소/" required><button>QR 만들기</button><button type="button" onclick="print()">인쇄 / PDF</button></form>
+<section class="sheet">
+<header class="mast"><div class="brand"><svg-mark></svg-mark><span class="tr">HANYUDAM</span></div><span class="folio">GUEST GUIDE　01 / 02</span></header>
+<img class="photo" src="table.jpg" alt="">
+<div class="title"><h1>Hanyudam</h1><span class="tr">SEOCHON, SEOUL</span></div>
+<div class="welcome"><h2>한유담에 오신 걸<br>환영합니다</h2><div><p>창가의 긴 탁자에 앉아 차 한 잔을 따라 보세요. 잔을 비울 즈음이면, 바닥에 드리운 창살 그림자가 처음과는 조금 다른 자리에 있을 거예요.</p><p>굵은 대들보와 서까래 아래에서 천천히, 편안히 쉬어 가시길 바랍니다.</p></div></div>
+<dl class="fields"><div><dt>주소</dt><dd>서울특별시 종로구 자하문로9길 34-4 (누하동)</dd></div><div><dt>시간</dt><dd>입실 15:00　 퇴실 11:00</dd></div><div><dt>WI-FI</dt><dd></dd></div><div><dt>암호</dt><dd></dd></div><div><dt>연락처</dt><dd></dd></div><div><dt>메모</dt><dd></dd></div></dl>
+<div class="foot"><span>뒷면에서 필요한 안내를 골라 휴대폰 카메라로 비춰 주세요.</span><aside></aside></div>
+</section>
+<section class="sheet">
+<header class="mast"><div class="brand"><svg-mark></svg-mark><span class="tr">HANYUDAM</span></div><span class="folio">GUEST GUIDE　02 / 02</span></header>
+<div class="head"><h1>머무는 동안<br>필요한 것들</h1><p>휴대폰 카메라로 QR을 비추고 화면에 뜨는 링크를 눌러 주세요. 네 가지 안내는 한국어, English, 日本語, 中文으로 볼 수 있습니다.</p></div>
+<main class="qr"></main>
+<div class="rules"><p>한옥 안에서는 금연입니다. 밤 10시 이후에는 조용히 쉬어 주세요.<br>퇴실 전에는 에어컨과 조명을 끄고 대문을 잠가 주세요.</p><aside></aside></div>
+</section>
+<script src="art.js"></script><script src="data.js"></script><script src="qrcode.js"></script>
+<script>
+document.querySelectorAll('svg-mark').forEach(e=>e.outerHTML=mark())
+const notes=['집과 나무 이야기','냉난방 · 세탁 · 주방','산책 · 식사 · 찻집','주차 · 생활 수칙 · 퇴실'],ghost='<svg class="ghost" viewBox="0 0 100 100"><path d="M1 16V1h15M84 1h15v15M99 84v15H84M16 99H1V84"/></svg><small>배포 주소<br>입력 전</small>'
+function draw(base){
+document.querySelector('.qr').innerHTML=pages.map((p,i)=>{
+let code=ghost
+if(base){const q=qrcode(0,'M');q.addData(base+'#'+p);q.make();code=q.createSvgTag({cellSize:4,margin:8,scalable:true})}
+const [ko,en]=labels[i].split('|')
+return `<div class="cell"><span class="n">0${i+1}</span><div class="code">${code}</div><h2>${ko}</h2><p class="en">${en.toUpperCase()}</p><p class="d">${notes[i]}</p></div>`}).join('')
+document.querySelectorAll('aside').forEach(a=>a.textContent=config.demo?'검토용 시안 · 시간, 규칙은 예시입니다.':'')}
+const input=document.querySelector('input')
+input.value=config.base||(location.protocol==='https:'?new URL('./',location).href:'')
+document.forms[0].onsubmit=e=>{e.preventDefault();const url=new URL(input.value);if(url.protocol!=='https:')return alert('HTTPS 주소를 입력하세요.');url.hash='';draw(url.href)}
+input.oninput=()=>draw('')
+draw(input.value)
+</script></html>
