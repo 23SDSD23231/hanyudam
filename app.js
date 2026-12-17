@@ -42,7 +42,7 @@ return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}
 function render(){
 let p=pages.indexOf(location.hash.slice(1));if(p<0)p=0
 document.documentElement.lang=langs[lang];document.body.dataset.page=pages[p]
-$('nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${t(labels[i])}</a>`).join('')
+$('nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${navIcon(i)}<span>${t(labels[i])}</span></a>`).join('')
 main.innerHTML=(p===0?home():page(p))+`<footer class="wrap">${config.contact?`<a href="tel:${config.contact}">${config.contact}</a>`:''}${config.demo?`<span>${t(ui.demo)}</span>`:''}</footer>`
 if(p===0)carousel()
 if(p===2)initLocal()}

@@ -3,6 +3,8 @@ const svg=(v,d,c='')=>`<svg viewBox="${v}" aria-hidden="true" class="${c}">${d}<
 const mark=()=>svg('0 0 60 24','<path d="M1 5.2C8 10.6 22 11.8 44.6 8.2"/><path d="M6 11C13 15.2 25 16.1 41.8 13.2"/><path d="M38 20 47 4l11 16z"/><path d="M47 4v16"/>','mark')
 const arrow=dir=>svg('0 0 30 10',dir<0?'<path d="M29 5H1M6 1 1 5l5 4"/>':'<path d="M1 5h28M24 1l5 4-5 4"/>','arrow')
 const globe=()=>svg('0 0 20 20','<circle cx="10" cy="10" r="8.2"/><path d="M1.8 10h16.4M10 1.8c2.4 2.3 3.6 5 3.6 8.2s-1.2 5.9-3.6 8.2c-2.4-2.3-3.6-5-3.6-8.2s1.2-5.9 3.6-8.2z"/>','globe')
+const NAVI=['<path d="M2.5 11.2C7 8.6 17 8.6 21.5 11.2"/><path d="M5 10.6V20h14v-9.4M10 20v-5h4v5"/>','<rect x="5" y="3.5" width="14" height="17" rx="2"/><circle cx="12" cy="13.2" r="4"/><path d="M8 7h3M15.5 7h.5"/>','<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/>','<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.1"/>']
+const navIcon=i=>svg('0 0 24 24',NAVI[i],'ni')
 const chevron=()=>svg('0 0 10 18','<path d="M2 2l6 7-6 7"/>','go')
 const cross=()=>svg('0 0 20 20','<path d="M3 3l14 14M17 3 3 17"/>')
 const pics=[
