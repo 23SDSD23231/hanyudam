@@ -31,3 +31,26 @@ const sections=[
 ['등록 정보|Registration|登録情報|登记信息','종로구 한옥체험업 등록 제2026-000063호|Registered hanok stay, Jongno-gu, No. 2026-000063|鍾路区 韓屋体験業 登録 第2026-000063号|钟路区韩屋体验业登记 第2026-000063号']]]
 
 sections[3].unshift(['한유담 서촌|Hanyudam Seochon|ハニュダム 西村|韩屋 · 西村','서울특별시 종로구 자하문로9길 34-4 (누하동)|34-4, Jahamun-ro 9-gil, Jongno-gu, Seoul|ソウル特別市 鍾路区 紫霞門路9ギル 34-4|首尔市钟路区紫霞门路9街34-4','https://map.naver.com/p/search/'+encodeURIComponent('서울 종로구 자하문로9길 34-4')])
+const house={
+kicker:'집 소개|About the house|宿のご紹介|关于韩屋',
+title:'서울의 중심에서 만나는 고요한 쉼|A quiet retreat in the heart of Seoul|ソウルの真ん中で過ごす静かな時間|在首尔中心，享受一份宁静',
+body:['서촌 골목 안의 한옥, 한유담입니다. ㄷ자로 앉은 집이 연못과 돌 정원을 품은 마당을 감싸고, 침실 세 곳과 욕조실이 모두 마당을 바라봅니다. 한 팀만 머무는 독채라 집 전체를 오롯이 쓰실 수 있어요.|Hanyudam is a hanok tucked into the lanes of Seochon. The U-shaped house wraps around a courtyard with a pond and stone garden, and all three bedrooms and the bath room look out onto it. Only one group stays at a time, so the whole house is yours.|西村の路地にたたずむ韓屋、ハニュダムです。コの字型の家が池と石庭のある中庭を囲み、三つの寝室と浴槽室はどれも中庭に面しています。一日一組の一棟貸しなので、家全体を貸し切りでお使いいただけます。|Hanyudam是一座藏在西村小巷里的韩屋。“匚”字形的房子环抱着带池塘和石庭的庭院，三间卧室和浴池间都面向庭院。每次只接待一组客人，整栋房子由您独享。',
+'아침에는 창살 사이로 드는 햇살 아래 차 한 잔을, 밤에는 불 밝힌 정원을 내다보며 돌 욕조에 몸을 담가 보세요. 경복궁과 통인시장, 서촌의 카페와 갤러리까지 모두 걸어서 닿습니다.|Enjoy a cup of tea in the morning light that falls through the lattice, and at night soak in the stone bath while gazing at the lit garden. Gyeongbokgung Palace, Tongin Market and the cafés and galleries of Seochon are all within walking distance.|朝は格子越しの日差しの中でお茶を一杯、夜は灯りのともる庭を眺めながら石の浴槽に浸かってみてください。景福宮や通仁市場、西村のカフェやギャラリーへも歩いて行けます。|清晨在窗格间洒下的阳光里喝一杯茶，夜晚望着灯光点亮的庭院泡进石浴池。景福宫、通仁市场以及西村的咖啡馆和画廊都在步行范围内。'],
+facts:'침실 3 · 퀸 침대 4 · 욕실 2 · 화강석 욕조실 · 방마다 냉난방|3 bedrooms · 4 queen beds · 2 bathrooms · granite bath · heating and cooling in every room|寝室3・クイーンベッド4・浴室2・御影石の浴槽・全室冷暖房|3间卧室 · 4张大床 · 2间浴室 · 花岗岩浴池 · 每个房间都有冷暖空调',
+rooms:[
+['yard','마당|Courtyard|中庭|庭院','연못과 돌 정원. 해가 지면 은은한 조명이 켜집니다.|A pond and stone garden, softly lit after sunset.|池と石庭。日が暮れるとやわらかな灯りがともります。|池塘与石庭，日落后亮起柔和的灯光。'],
+['dining','식사 공간 · 주방|Dining room and kitchen|ダイニング・キッチン|餐厅 · 厨房','긴 원목 식탁과 벤치, 다기 세트. 인덕션과 네스프레소, 전기 주전자를 갖췄어요.|A long wooden table with benches and a tea set, plus an induction hob, a Nespresso machine and an electric kettle.|長い無垢材のテーブルとベンチ、茶器セット。IHコンロ、ネスプレッソ、電気ケトルもあります。|长木餐桌、长凳和茶具，另备电磁炉、奈斯派索咖啡机和电热水壶。'],
+['bed1','침실 1|Bedroom 1|寝室1|卧室1','민화 두 점이 걸린 방. 퀸 침대 둘.|Two Korean folk paintings on the wall. Two queen beds.|民画が二点かかる部屋。クイーンベッド2台。|挂着两幅民画的房间，两张大床。'],
+['bed2','침실 2|Bedroom 2|寝室2|卧室2','보름달 조명과 자개장이 있는 방. 퀸 침대 하나.|A full-moon lamp and a mother-of-pearl cabinet. One queen bed.|満月の照明と螺鈿の箪笥がある部屋。クイーンベッド1台。|满月灯与螺钿柜，一张大床。'],
+['bed3','침실 3|Bedroom 3|寝室3|卧室3','마당으로 문이 열리는 방. 퀸 침대 하나.|Doors open straight onto the courtyard. One queen bed.|中庭へ扉が開く部屋。クイーンベッド1台。|房门直接通向庭院，一张大床。'],
+['bath','욕조실|Bath room|浴槽室|浴池间','정원을 향해 창이 난 화강석 욕조.|A granite bath with a window onto the garden.|庭に向かって窓のある御影石の浴槽。|面向庭院开窗的花岗岩浴池。'],
+['shower','욕실|Bathrooms|浴室|浴室','욕실 두 곳, 샤워기와 비데 변기.|Two bathrooms with showers and bidet toilets.|浴室は2か所、シャワーと温水洗浄便座付き。|两间浴室，配淋浴和智能马桶。']],
+hostTitle:'호스트 소개|Your hosts|ホストについて|关于房东',
+host:'중국과 미국에서 오래 유학한 부부가 한유담을 운영합니다. 필요한 것이 있으면 에어비앤비 메시지로 언제든 연락 주세요. 영어와 중국어로도 편하게 통화하실 수 있어요.|Hanyudam is run by a couple who studied for many years in China and the US. Message us on Airbnb any time you need anything. We are also happy to talk on the phone in English or Chinese.|中国とアメリカに長く留学していた夫婦がハニュダムを営んでいます。ご用の際はいつでもAirbnbのメッセージでご連絡ください。英語・中国語でのお電話も大丈夫です。|Hanyudam由一对曾在中国和美国长期留学的夫妇经营。如有需要，请随时通过爱彼迎（Airbnb）消息联系我们，也可以用英语或中文通电话。',
+closing:'한유담에서의 하룻밤이 서울 여행의 가장 따뜻한 기억으로 남기를 바랍니다.|We hope a night at Hanyudam becomes your warmest memory of Seoul.|ハニュダムでの一夜が、ソウル旅行のいちばん温かな思い出になりますように。|愿在Hanyudam度过的夜晚，成为您首尔之行最温暖的回忆。',
+notesTitle:'한옥에서 지내는 법|Living in a hanok|韓屋で過ごすために|入住韩屋须知',
+notes:[
+'나무와 흙으로 지은 집이라 집 안팎 모두 금연이에요. 촛불처럼 불을 쓰는 것도 삼가 주세요.|The house is built of wood and earth: no smoking anywhere, indoors or out, and please no candles or open flames.|木と土でできた家のため、屋内外とも禁煙です。ろうそくなど火の使用もご遠慮ください。|房屋由木头和泥土建成，室内外均禁烟，也请勿使用蜡烛等明火。',
+'아파트보다 소리가 잘 울려요. 밤 10시 이후에는 이웃을 위해 조용히 지내 주세요.|Sound carries more than in an apartment. Please keep quiet after 10 pm for the neighbours.|マンションより音が響きます。夜10時以降はご近所のため静かにお過ごしください。|声音比公寓更容易传开，晚上十点后请为邻居保持安静。',
+'창살과 한지는 쉽게 상해요. 테이프나 풍선을 붙이지 말아 주세요.|The lattice and hanji paper are delicate. Please don’t stick tape or balloons on them.|格子と韓紙は傷みやすいので、テープや風船を貼らないでください。|窗格和韩纸容易损坏，请勿粘贴胶带或气球。',
+'연못과 욕조 주변은 미끄러울 수 있어요. 아이와 함께라면 살펴 주세요.|The pond and bath areas can be slippery. Please keep an eye on children.|池と浴槽のまわりは滑りやすいので、お子さま連れの方はご注意ください。|池塘和浴池周围可能湿滑，带孩子的客人请多留意。']}

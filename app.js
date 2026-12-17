@@ -3,6 +3,9 @@ let lang=0,slide=0
 try{lang=Number(localStorage.lang)||0}catch{}
 $('select').selectedIndex=lang
 $('.brand').innerHTML=mark()+'<span>HANYUDAM</span>'
+$('.lang').insertAdjacentHTML('afterbegin',globe())
+const LANG_NAMES=['한국어','English','日本語','中文']
+function setLang(i){lang=i;$('select').selectedIndex=i;try{localStorage.lang=i}catch{}render()}
 const t=s=>s.split('|')[lang]||s.split('|')[0]
 const en=['OUR HANOK','HOUSE MANUAL','NEIGHBOURHOOD','GUEST GUIDE']
 const ui={
@@ -20,10 +23,16 @@ const s=sections[0]
 return `<section class="hero" aria-roledescription="carousel"><div class="slides"><img class="on" src="table.jpg" alt="${t(ui.alt[0])}" fetchpriority="high"><img data-src="light.jpg" alt="${t(ui.alt[1])}"><img data-src="beams.jpg" alt="${t(ui.alt[2])}"></div>
 <div class="cap"><h1 translate="no">Hanyudam</h1><p translate="no">SEOCHON, SEOUL</p></div>
 <div class="ctl"><button class="prev" aria-label="${t(ui.prev)}">${arrow(-1)}</button><span class="count" aria-live="polite">01 / 03</span><button class="next" aria-label="${t(ui.next)}">${arrow(1)}</button></div></section>
-<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
+`+langBar()+`<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
 <div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div>
 <figure class="detail"><div><img loading="lazy" src="rafters.jpg" alt="${t(ui.plate)}"></div><figcaption><span>02</span>${t(ui.plate)}</figcaption></figure>
-<div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`}
+<div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`+houseBlock()}
+function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 言語 · 语言</span></p><div>${LANG_NAMES.map((n,i)=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${n}</button>`).join('')}</div></div>`}
+function houseBlock(){const h=house
+return `<section class="house wrap"><p class="kick">${t(h.kicker)}</p><h2>${t(h.title)}</h2>${h.body.map(b=>`<p>${t(b)}</p>`).join('')}<p class="facts">${t(h.facts)}</p>
+<ul class="rooms">${h.rooms.map(([img,n,d])=>`<li><figure><img loading="lazy" decoding="async" src="rooms/${img}.jpg" alt="${t(n)}" width="1000" height="667"></figure><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join('')}</ul>
+<div class="host"><h2>${t(h.hostTitle)}</h2><p>${t(h.host)}</p><p class="farewell">${t(h.closing)}</p></div>
+<div class="notes"><h2>${t(h.notesTitle)}</h2><ol>${h.notes.map((n,i)=>`<li><span>${two(i+1)}</span>${t(n)}</li>`).join('')}</ol></div></section>`}
 function page(p){
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
 const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${device(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
@@ -57,7 +66,7 @@ const u=new SpeechSynthesisUtterance(a+'. '+c.replaceAll('/',' '));u.lang=langs[
 on=true;v.textContent=t(ui.stop);speechSynthesis.speak(u)}}
 modal.onclose=()=>window.speechSynthesis?.cancel()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-$('select').onchange=e=>{lang=e.target.selectedIndex;try{localStorage.lang=lang}catch{}render()}
+$('select').onchange=e=>setLang(e.target.selectedIndex)
 onhashchange=()=>{if(modal.open)modal.close();render();scrollTo(0,0)}
 render()
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})

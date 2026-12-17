@@ -2,6 +2,7 @@
 const svg=(v,d,c='')=>`<svg viewBox="${v}" aria-hidden="true" class="${c}">${d}</svg>`
 const mark=()=>svg('0 0 60 24','<path d="M1 5.2C8 10.6 22 11.8 44.6 8.2"/><path d="M6 11C13 15.2 25 16.1 41.8 13.2"/><path d="M38 20 47 4l11 16z"/><path d="M47 4v16"/>','mark')
 const arrow=dir=>svg('0 0 30 10',dir<0?'<path d="M29 5H1M6 1 1 5l5 4"/>':'<path d="M1 5h28M24 1l5 4-5 4"/>','arrow')
+const globe=()=>svg('0 0 20 20','<circle cx="10" cy="10" r="8.2"/><path d="M1.8 10h16.4M10 1.8c2.4 2.3 3.6 5 3.6 8.2s-1.2 5.9-3.6 8.2c-2.4-2.3-3.6-5-3.6-8.2s1.2-5.9 3.6-8.2z"/>','globe')
 const chevron=()=>svg('0 0 10 18','<path d="M2 2l6 7-6 7"/>','go')
 const cross=()=>svg('0 0 20 20','<path d="M3 3l14 14M17 3 3 17"/>')
 const pics=[
