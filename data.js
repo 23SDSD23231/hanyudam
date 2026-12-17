@@ -55,7 +55,7 @@ const sections=[
 ['문의|Contact|お問い合わせ|联系方式','궁금한 점은 에어비앤비 메시지로 언제든 연락 주세요. 호스트 부부와 영어·중국어로도 통화하실 수 있습니다.|Send us an Airbnb message any time with questions. You can also talk with the host couple by phone in English or Chinese.|ご不明な点は、いつでもAirbnbのメッセージでご連絡ください。ホスト夫婦とは英語・中国語でもお電話いただけます。|如有疑问，请随时通过爱彼迎（Airbnb）消息联系我们。也可以用英语或中文与房东夫妇通电话。'],
 ['등록 정보|Registration|登録情報|登记信息','종로구 한옥체험업 등록 제2026-000063호|Registered hanok stay, Jongno-gu, No. 2026-000063|鍾路区 韓屋体験業 登録 第2026-000063号|钟路区韩屋体验业登记 第2026-000063号']]]
 
-sections[3].unshift(['한유담 서촌|Hanyudam Seochon|ハニュダム 西村|韩屋 · 西村','서울특별시 종로구 자하문로9길 34-4 (누하동)|34-4, Jahamun-ro 9-gil, Jongno-gu, Seoul|ソウル特別市 鍾路区 紫霞門路9ギル 34-4|首尔市钟路区紫霞门路9街34-4','https://map.naver.com/p/search/'+encodeURIComponent('서울 종로구 자하문로9길 34-4'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('서울 종로구 자하문로9길 34-4')])
+sections[3].unshift(['한유담 서촌|Hanyudam Seochon|ハニュダム 西村|Hanyudam · 西村','서울특별시 종로구 자하문로9길 34-4 (누하동)|34-4, Jahamun-ro 9-gil, Jongno-gu, Seoul|ソウル特別市 鍾路区 紫霞門路9ギル 34-4|首尔市钟路区紫霞门路9街34-4','https://map.naver.com/p/search/'+encodeURIComponent('서울 종로구 자하문로9길 34-4'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('서울 종로구 자하문로9길 34-4')])
 const house={
 kicker:'집 소개|About the house|宿のご紹介|关于韩屋',
 title:'서울의 중심에서 만나는 고요한 쉼|A quiet retreat in the heart of Seoul|ソウルの真ん中で過ごす静かな時間|在首尔中心，享受一份宁静',

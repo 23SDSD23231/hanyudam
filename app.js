@@ -1,15 +1,16 @@
 const $=q=>document.querySelector(q),main=$('main'),modal=$('dialog'),langs=['ko-KR','en-US','ja-JP','zh-CN']
 let lang=0,slide=0
 try{lang=Number(localStorage.lang)||0}catch{}
-$('select').selectedIndex=lang
+$('select').value=String(lang)
 $('.brand').innerHTML=mark()+'<span>HANYUDAM</span>'
 $('.lang').insertAdjacentHTML('afterbegin',globe())
 const LANG_NAMES=['한국어','English','日本語','中文']
-function setLang(i){lang=i;$('select').selectedIndex=i;try{localStorage.lang=i}catch{}render()}
+const LANG_ORDER=[0,1,3,2]   // 한국어 · English · 中文 · 日本語 (texts stay stored as ko|en|ja|zh)
+function setLang(i){lang=i;$('select').value=String(i);try{localStorage.lang=i}catch{}render()}
 const t=s=>s.split('|')[lang]||s.split('|')[0]
 const en=['OUR HANOK','HOUSE MANUAL','NEIGHBOURHOOD','GUEST GUIDE']
 const ui={
-welcome:'한유담에 오신 걸 환영합니다|Welcome to Hanyudam|ハニュダムへようこそ|欢迎来到韩屋',
+welcome:'한유담에 오신 걸 환영합니다|Welcome to Hanyudam|ハニュダムへようこそ|欢迎来到Hanyudam',
 alt:['창가의 긴 탁자와 종이 조명|The long table and paper pendant by the windows|窓辺の長いテーブルと紙の照明|窗边的长桌与纸灯','대들보와 서까래 아래 주방|The kitchen beneath beams and rafters|梁と垂木の下の台所|梁与椽下的厨房','올려다본 대들보와 둥근 서까래|Looking up at the beams and round rafters|見上げた梁と丸い垂木|仰望大梁与圆椽'],
 plate:'대들보와 서까래|Beam and rafters|梁と垂木|梁与椽',
 prev:'이전 사진|Previous photo|前の写真|上一张',next:'다음 사진|Next photo|次の写真|下一张',
@@ -27,7 +28,7 @@ return `<section class="hero" aria-roledescription="carousel"><div class="slides
 <div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div>
 <figure class="detail"><div><img loading="lazy" src="rafters.jpg" alt="${t(ui.plate)}"></div><figcaption><span>02</span>${t(ui.plate)}</figcaption></figure>
 <div class="beam"><h3>${t(s[1][0])}</h3><p>${t(s[1][1])}</p></div></div>`+houseBlock()}
-function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 言語 · 语言</span></p><div>${LANG_NAMES.map((n,i)=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${n}</button>`).join('')}</div></div>`}
+function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 语言 · 言語</span></p><div>${LANG_ORDER.map(i=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${LANG_NAMES[i]}</button>`).join('')}</div></div>`}
 function ryangBlock(r){if(!r)return ''
 const three='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M8 64 80 22l72 42"/><path class="post" d="M30 104V60M130 104V60M80 60V28"/><path class="beam" d="M18 60h124"/><circle cx="30" cy="55" r="5.5"/><circle cx="130" cy="55" r="5.5"/><circle cx="80" cy="25" r="5.5"/></svg>'
 const five='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M4 68 48 42 80 20l32 22 44 26"/><path class="post" d="M20 104V64M140 104V64M50 64V46M110 64V46M80 46V24"/><path class="beam" d="M10 64h140"/><path class="beam2" d="M40 46h80"/><circle cx="20" cy="59" r="5.5"/><circle cx="140" cy="59" r="5.5"/><circle cx="50" cy="41" r="5.5"/><circle cx="110" cy="41" r="5.5"/><circle cx="80" cy="20" r="5.5"/></svg>'
@@ -73,7 +74,7 @@ const u=new SpeechSynthesisUtterance(a+'. '+c.replaceAll('/',' '));u.lang=langs[
 on=true;v.textContent=t(ui.stop);speechSynthesis.speak(u)}}
 modal.onclose=()=>window.speechSynthesis?.cancel()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-$('select').onchange=e=>setLang(e.target.selectedIndex)
+$('select').onchange=e=>setLang(+e.target.value)
 onhashchange=()=>{if(modal.open)modal.close();render();scrollTo(0,0)}
 render()
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})

@@ -1,4 +1,4 @@
-﻿const name='hanyudam-v9i'
+﻿const name='hanyudam-v9j'
 self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg'])))
 self.onfetch=e=>{
  const r=e.request,url=new URL(r.url)
