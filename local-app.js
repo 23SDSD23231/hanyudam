@@ -1,6 +1,6 @@
 // 동네 산책 페이지: 그림지도(map.svg + 핀) · 목록 · 서울 여행. 지도 이동은 직접 구현했고 바깥 요청이 없다.
-const CAT_COL={eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2',trip:'#c4527c'}
-const CAT_ORDER=['way','eat','cafe','night','walk','view','trip','course']
+const CAT_COL={shop:'#285c76',pharmacy:'#187052',eat:'#e36f55',cafe:'#b27a48',night:'#8a6cc4',walk:'#479a63',view:'#3a7fc2',trip:'#c4527c'}
+const CAT_ORDER=['way','shop','pharmacy','eat','cafe','night','walk','view','trip','course']
 let ltab=0,lcat='all',lcam=null,lroute=null,lsel=null
 const NUM={};LOCAL.places.forEach((p,i)=>NUM[p.id]=i+1)
 const naver=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q)
@@ -14,7 +14,7 @@ plus:svg('0 0 16 16','<path d="M8 3v10M3 8h10"/>'),minus:svg('0 0 16 16','<path 
 home:svg('0 0 16 16','<path d="M2 7.5 8 3l6 4.5M4 6.5V13h8V6.5"/>'),
 fit:svg('0 0 16 16','<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>'),
 roof:svg('0 0 24 24','<path d="M2.5 10.5C7 8.5 17 8.5 21.5 10.5M5 10v9h14v-9M10 19v-5h4v5"/>')}
-const GLYPH={eat:'<path d="M3.5 9.5h13a6.5 6.5 0 0 1-13 0z"/><path d="M7 3.5l1.6 4.5M12.5 3l-.8 5"/>',cafe:'<path d="M4 7.5h9v3.5a4.5 4.5 0 0 1-9 0z"/><path d="M13 8.5h1.4a2 2 0 0 1 0 4H13M6.5 3.2v2M10 3.2v2"/>',night:'<path d="M5 3.5h10l-1.2 5.2a3.8 3.8 0 0 1-7.6 0z"/><path d="M10 12.5v4.2M7 16.8h6"/>',walk:'<path d="M10 17V9.5"/><path d="M10 9.5c0-3.6 2.3-6 6-6 0 3.6-2.4 6-6 6zM10 11.5C10 8.6 7.8 6.8 4.5 6.8c0 2.9 2.2 4.7 5.5 4.7z"/>',view:'<circle cx="10" cy="10.5" r="2.6"/><path d="M2 10.5S5 5 10 5s8 5.5 8 5.5-3 5.5-8 5.5-8-5.5-8-5.5z"/><path d="M10 1.6v1.6M15.5 3.6l-1 1.2M4.5 3.6l1 1.2"/>'}
+const GLYPH={shop:'<path d="M5 7h10l1 10H4L5 7zM7.5 8V5a2.5 2.5 0 0 1 5 0v3"/>',pharmacy:'<path d="M10 4v12M4 10h12"/>',eat:'<path d="M3.5 9.5h13a6.5 6.5 0 0 1-13 0z"/><path d="M7 3.5l1.6 4.5M12.5 3l-.8 5"/>',cafe:'<path d="M4 7.5h9v3.5a4.5 4.5 0 0 1-9 0z"/><path d="M13 8.5h1.4a2 2 0 0 1 0 4H13M6.5 3.2v2M10 3.2v2"/>',night:'<path d="M5 3.5h10l-1.2 5.2a3.8 3.8 0 0 1-7.6 0z"/><path d="M10 12.5v4.2M7 16.8h6"/>',walk:'<path d="M10 17V9.5"/><path d="M10 9.5c0-3.6 2.3-6 6-6 0 3.6-2.4 6-6 6zM10 11.5C10 8.6 7.8 6.8 4.5 6.8c0 2.9 2.2 4.7 5.5 4.7z"/>',view:'<circle cx="10" cy="10.5" r="2.6"/><path d="M2 10.5S5 5 10 5s8 5.5 8 5.5-3 5.5-8 5.5-8-5.5-8-5.5z"/><path d="M10 1.6v1.6M15.5 3.6l-1 1.2M4.5 3.6l1 1.2"/>'}
 const glyph=c=>`<svg viewBox="0 0 20 20" class="g">${GLYPH[c]}</svg>`
 const HANOK=`<svg viewBox="0 0 72 62" class="hanok" aria-hidden="true"><ellipse cx="36" cy="57" rx="24" ry="3.6" fill="rgba(70,50,30,.18)" stroke="none"/><circle cx="54" cy="13" r="8.5" fill="#ffd966" stroke="#f2b84b" stroke-width="1.5"/><rect x="14" y="44" width="44" height="6" rx="2" fill="#d9cfc0" stroke="#a8998a" stroke-width="1.2"/><rect x="18" y="27" width="36" height="18" fill="#fffaf0" stroke="#6b4a33" stroke-width="2"/><path d="M18 32.5h36M30 27v18M42 27v18" stroke="#8b5e3c" stroke-width="2"/><rect x="32.5" y="35" width="7" height="10" rx="1" fill="#a26b42" stroke="none"/><path d="M4 24.5C14 13 58 13 68 24.5c-5.5-1.8-9 0-11 3H15c-2-3-5.5-4.8-11-3z" fill="#4a4542" stroke="#2f2b29" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21.6c10-4.6 38-4.6 48 0" stroke="#7d7670" stroke-width="1.4"/><circle cx="24" cy="38.5" r="1.6" fill="#ffcf5a" stroke="none"/><circle cx="48" cy="38.5" r="1.6" fill="#ffcf5a" stroke="none"/></svg>`
 function localPage(){
@@ -104,7 +104,7 @@ function apply(anim){
   MAP.box.dataset.zoom=c.z<.45?'far':c.z<1.1?'mid':'near'
   if(!MAP.lz||Math.abs(MAP.lz-c.z)/c.z>.03){MAP.lz=c.z;clearTimeout(MAP.lt);MAP.lt=setTimeout(layoutLabels,anim?620:30)}}
 // Name tags beside the pins: views first, then food, then the rest; a tag is hidden when it would overlap another tag or pin.
-const PRI={view:0,eat:1,night:2,cafe:3,walk:4}
+const PRI={shop:1,pharmacy:1,view:0,eat:1,night:2,cafe:3,walk:4}
 function layoutLabels(){
   if(!MAP.stage||!MAP.stage.isConnected)return
   const z=lcam.z,pins=[...MAP.stage.querySelectorAll('.pin')],boxes=[],hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h
