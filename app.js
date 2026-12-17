@@ -34,6 +34,7 @@ return `<section class="house wrap"><p class="kick">${t(h.kicker)}</p><h2>${t(h.
 <div class="host"><h2>${t(h.hostTitle)}</h2><p>${t(h.host)}</p><p class="farewell">${t(h.closing)}</p></div>
 <div class="notes"><h2>${t(h.notesTitle)}</h2><ol>${h.notes.map((n,i)=>`<li><span>${two(i+1)}</span>${t(n)}</li>`).join('')}</ol></div></section>`}
 function page(p){
+if(p===2)return localPage()
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
 const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${device(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
 sections[p].map(([a,b,url],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}</div></li>`)
@@ -43,7 +44,8 @@ let p=pages.indexOf(location.hash.slice(1));if(p<0)p=0
 document.documentElement.lang=langs[lang];document.body.dataset.page=pages[p]
 $('nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${t(labels[i])}</a>`).join('')
 main.innerHTML=(p===0?home():page(p))+`<footer class="wrap">${config.contact?`<a href="tel:${config.contact}">${config.contact}</a>`:''}${config.demo?`<span>${t(ui.demo)}</span>`:''}</footer>`
-if(p===0)carousel()}
+if(p===0)carousel()
+if(p===2)initLocal()}
 function carousel(){
 const imgs=[...document.querySelectorAll('.slides img')],count=$('.count')
 const go=d=>{slide=(slide+d+imgs.length)%imgs.length;const im=imgs[slide];if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}
