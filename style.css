@@ -81,6 +81,9 @@ dialog::backdrop{background:rgba(20,20,20,.48)}
 .close{width:44px;height:44px;display:grid;place-items:center;margin-right:-12px}.close svg{width:16px;height:16px}
 .sheet .loc{text-align:left;margin-top:26px;letter-spacing:.04em}
 .sheet h2{font:400 30px/1.3 var(--serif);letter-spacing:-.02em;margin:6px 0 26px}
+.care-note{border-left:2px solid var(--ink);padding-left:15px;margin:0 0 24px;font-size:15px;line-height:1.65}
+.care-note strong{display:block;margin-bottom:5px}
+.care-note:lang(ja),.care-note:lang(zh){word-break:normal}
 .sheet img{display:block;width:100%;height:auto;max-height:min(56vh,560px);object-fit:contain;background:#f2f2f0;margin-bottom:20px}
 .sheet ol{border-top:1px solid var(--ink)}
 .sheet li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--rule);line-height:1.7}
@@ -267,7 +270,10 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .tnote{margin:-2px 0 12px}
 /* good hanok: one white section, two numbered features (v010) */
 .arch{margin-top:76px;padding-top:30px;border-top:1px solid var(--ink)}
-.arch>h2{font:400 clamp(22px,6.9vw,26px)/1.45 var(--serif);letter-spacing:-.015em;margin-bottom:34px}
+.arch>h2{font:400 clamp(22px,6.9vw,26px)/1.45 var(--serif);letter-spacing:-.015em;margin-bottom:14px}
+.arch-intro,.arch-invitation{font-size:16px;line-height:1.8;max-width:44em;text-wrap:pretty}
+.arch-intro{margin-bottom:32px}
+.arch-invitation{margin-top:32px;padding-left:16px;border-left:2px solid var(--ink)}
 .feats{display:grid;gap:56px}
 .feat{min-width:0}
 .arch:lang(ja),.arch:lang(zh){word-break:normal;line-break:strict}
@@ -286,12 +292,17 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .ry .roof{stroke-width:2}.ry .post{stroke-width:2.6}.ry .beam{stroke-width:5}.ry .beam2{stroke-width:2.6}
 .ry circle{fill:#fff;stroke:#a3a3a3;stroke-width:1.4}
 .on .ry{stroke:#3b2e24}.on .ry .roof{stroke:#6b5a4c}.on .ry circle{fill:#b47a48;stroke:#3b2e24}
-.rydia figcaption{font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}
+.rydia figcaption{letter-spacing:.02em;font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}
 .rydia figure.on figcaption{color:var(--ink);font-weight:600}
 .arch .leg{font-size:12px;line-height:1.6;color:var(--mute);margin-top:10px}
 @media(min-width:900px){
 .arch{margin-top:104px;padding-top:40px}
-.arch>h2{font-size:32px;margin-bottom:48px}
+.arch>h2{font-size:32px}
+.arch-intro{margin-bottom:40px}
+.arch-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:center;margin-top:24px}
+.arch-diagram{grid-area:1/2}
+.arch-diagram .rydia{margin-top:0}
+.arch-invitation{grid-area:1/1;margin:0;max-width:29em}
 .feats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
 .feat h3{font-size:22px}
 }

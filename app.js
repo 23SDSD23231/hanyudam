@@ -30,7 +30,11 @@ function archBlock(r){if(!r)return ''
 const three='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M8 64 80 22l72 42"/><path class="post" d="M30 104V60M130 104V60M80 60V28"/><path class="beam" d="M18 60h124"/><circle cx="30" cy="55" r="5.5"/><circle cx="130" cy="55" r="5.5"/><circle cx="80" cy="25" r="5.5"/></svg>'
 const five='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M4 68 48 42 80 20l32 22 44 26"/><path class="post" d="M20 104V64M140 104V64M50 64V46M110 64V46M80 46V24"/><path class="beam" d="M10 64h140"/><path class="beam2" d="M40 46h80"/><circle cx="20" cy="59" r="5.5"/><circle cx="140" cy="59" r="5.5"/><circle cx="50" cy="41" r="5.5"/><circle cx="110" cy="41" r="5.5"/><circle cx="80" cy="20" r="5.5"/></svg>'
 const dia=`<div class="rydia"><figure>${three}<figcaption>${t(r.three)}</figcaption></figure><figure class="on">${five}<figcaption>${t(r.five)}</figcaption></figure></div><p class="leg">${t(r.legend)}</p>`
-return `<section class="arch" aria-labelledby="arch-h"><h2 id="arch-h">${t(r.title)}</h2><ol class="feats">${r.items.map((f,i)=>`<li class="feat"><figure><div class="fph"><img loading="lazy" decoding="async" src="${f.photo}" alt="${t(f.cap)}" width="${f.w}" height="${f.h}" style="object-position:${f.pos}"></div><figcaption>${t(f.cap)}</figcaption></figure><h3><span>${two(i+1)}</span>${t(f.title)}</h3><p>${t(f.body)}</p>${f.diagram?dia:''}</li>`).join('')}</ol></section>`}
+return `<section class="arch" aria-labelledby="arch-h"><h2 id="arch-h">${t(r.title)}</h2>
+<p class="arch-intro">${t(r.intro||"")}</p>
+<ol class="feats">${r.items.map((f,i)=>`<li class="feat"><figure><div class="fph"><img loading="lazy" decoding="async" src="${f.photo}" alt="${t(f.cap)}" width="${f.w}" height="${f.h}" style="object-position:${f.pos}"></div><figcaption>${t(f.cap)}</figcaption></figure><h3><span>${two(i+1)}</span>${t(f.title)}</h3><p>${t(f.body)}</p></li>`).join('')}</ol>
+<div class="arch-pair"><div class="arch-diagram">${r.items.some(f=>f.diagram)?dia:""}</div>
+<p class="arch-invitation">${t(r.invitation||"")}</p></div></section>`}
 function houseBlock(){const h=house
 return `<section class="house wrap"><p class="kick">${t(h.kicker)}</p><h2>${t(h.title)}</h2>${h.body.map(b=>`<p>${t(b)}</p>`).join('')}<p class="facts">${t(h.facts)}</p>
 <ul class="rooms">${h.rooms.map(([img,n,d])=>`<li><figure><img loading="lazy" decoding="async" src="rooms/${img}.jpg" alt="${t(n)}" width="1000" height="667"></figure><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join('')}</ul>
@@ -61,14 +65,19 @@ box.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x
 box.addEventListener('pointercancel',()=>x0=null)}
 function detail(i){
 const [a,b,c]=items[i].slice(0,3).map(t),keys=items[i][3]
-modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+const note = items[i][4]
+const message = note ? t(note.message) : ''
+const notice = note ? `<aside class="care-note"><strong>${t(note.title)}</strong><p>${message}</p></aside>` : ''
+modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
 modal.showModal()
 const v=$('#voice');let on=false
 const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}
 v.onclick=()=>{
 if(!window.speechSynthesis)return fail()
 if(on){speechSynthesis.cancel();return idle()}
-const u=new SpeechSynthesisUtterance(a+'. '+c.replaceAll('/',' '));u.lang=langs[lang];u.onend=idle;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()}
+const spokenNote = message.replace('1~2시간', '한두 시간').replace('1〜2時間', '1時間から2時間')
+const u = new SpeechSynthesisUtterance([a + '.', spokenNote, c.replaceAll('/', ' ')].filter(Boolean).join(' '))
+u.lang=langs[lang];u.onend=idle;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()}
 on=true;v.textContent=t(ui.stop);speechSynthesis.speak(u)}}
 modal.onclose=()=>window.speechSynthesis?.cancel()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
