@@ -23,8 +23,18 @@ const s=sections[0]
 return `<section class="hero" aria-roledescription="carousel"><div class="slides"><img class="on" src="table.jpg" alt="${t(ui.alt[0])}" fetchpriority="high"><img data-src="light.jpg" alt="${t(ui.alt[1])}"><img data-src="beams.jpg" alt="${t(ui.alt[2])}"></div>
 <div class="cap"><h1 translate="no">Hanyudam</h1><p translate="no">SEOCHON, SEOUL</p></div>
 <div class="ctl"><button class="prev" aria-label="${t(ui.prev)}">${arrow(-1)}</button><span class="count" aria-live="polite">01 / 03</span><button class="next" aria-label="${t(ui.next)}">${arrow(1)}</button></div></section>
-`+langBar()+`<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
+`+langBar()+welcomePower()+`<div class="story wrap"><h2 class="welcome">${t(ui.welcome)}</h2>
 <div class="lede"><h3>${t(s[0][0])}</h3><p>${t(s[0][1])}</p></div></div>`+houseBlock()}
+
+function welcomePower(){
+  const labels=['ko','en','ja','zh']
+  const title=t('웰컴 프로젝터 끄기|Turn off the welcome projector|ウェルカムプロジェクターを切る|关闭欢迎投影仪')
+  const note=t('한유담 Wi-Fi에서만 이용할 수 있어요|Connect to Hanyudam Wi-Fi first|ハニュダムのWi-Fi専用です|请先连接 Hanyudam 的 Wi-Fi')
+  return `<div class="wrap"><a class="welcome-power" href="http://192.168.45.176:17830/${labels[lang]||'ko'}" referrerpolicy="no-referrer" rel="noreferrer nofollow" style="display:flex;align-items:center;gap:16px;border-block:1px solid var(--rule);padding:18px 2px;margin-top:22px">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 2v10M6.6 5.6a9 9 0 1 0 10.8 0" style="stroke-width:1.5"/></svg>
+<span style="flex:1;line-height:1.5;font-size:16px;word-break:normal">${title}<small style="display:block;color:#62615e;margin-top:3px;font-size:13px">${note}</small></span>
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></div>`
+}
 function langBar(){return `<div class="langbar wrap" role="group" aria-label="Language"><p>${globe()}<span>Language · 언어 · 语言 · 言語</span></p><div>${LANG_ORDER.map(i=>`<button type="button" lang="${langs[i]}" aria-pressed="${i===lang}" onclick="setLang(${i})">${LANG_NAMES[i]}</button>`).join('')}</div></div>`}
 function archBlock(r){if(!r)return ''
 const three='<svg viewBox="0 0 160 112" class="ry" aria-hidden="true"><path class="roof" d="M8 64 80 22l72 42"/><path class="post" d="M30 104V60M130 104V60M80 60V28"/><path class="beam" d="M18 60h124"/><circle cx="30" cy="55" r="5.5"/><circle cx="130" cy="55" r="5.5"/><circle cx="80" cy="25" r="5.5"/></svg>'
