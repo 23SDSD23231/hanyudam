@@ -1,4 +1,4 @@
-﻿const name='hanyudam-v15-summer-architecture'
+﻿const name='hanyudam-v16-welcome-projector'
 const guideFiles=['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg']
 
 self.oninstall=event=>event.waitUntil((async()=>{
