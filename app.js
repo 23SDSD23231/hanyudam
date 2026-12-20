@@ -73,12 +73,49 @@ let x0=null;const box=$('.slides')
 box.addEventListener('pointerdown',e=>x0=e.clientX)
 box.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1);else if(e.pointerType!=='mouse')go(1)})
 box.addEventListener('pointercancel',()=>x0=null)}
+
+const laundryPanels={
+  washer:{
+    crop:'washer', points:[[17.1,56.4,8.1,11.5],[45.8,41.7,7.5,18.2]],
+    mode:'‘세탁기’ 표시등|“세탁기” (Washer) light|「세탁기」（洗濯機）の表示|“세탁기”（洗衣机）指示灯'
+  },
+  dryer:{
+    crop:'dryer', points:[[65.5,38,10.7,13.3],[53.4,37.8,6,17.9]],
+    mode:'‘표준건조’ 화면|“표준건조” (Normal dry) display|「표준건조」（標準乾燥）の表示|“표준건조”（标准烘干）显示'
+  },
+  lowerDryer:{
+    crop:'washer', points:[[16.9,37.4,7.7,11.5],[45.8,41.7,7.5,18.2]],
+    mode:'‘건조기’ 표시등|“건조기” (Dryer) light|「건조기」（乾燥機）の表示|“건조기”（烘干机）指示灯'
+  }
+}
+function laundryFigure(photo, alt, panel) {
+  const labels=[t(panel.mode),t('시작 버튼 · 3초 길게|Start · hold for 3 seconds|スタート・3秒長押し|启动键 · 长按3秒')]
+  return `<figure class="laundry-figure">
+    <div class="laundry-panel laundry-panel-${panel.crop}">
+      <img class="shot" src="${photo}" alt="${alt}" decoding="async">
+      ${panel.points.map(([x,y,w,h],n)=>`<span class="laundry-target" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><b>${two(n+2)}</b></span>`).join('')}
+    </div>
+    <figcaption class="laundry-key">${labels.map((label,n)=>`<span><b>${two(n+2)}</b> ${label}</span>`).join('')}</figcaption>
+  </figure>`
+}
+function detailPhoto(i, label) {
+  const photo=config.photos[i]
+  if (!photo) return ''
+  if (photo.endsWith('/washer.jpg')) return laundryFigure(photo,label,laundryPanels.washer)
+  if (photo.endsWith('/dryer.jpg')) {
+    const lower=t('아래 조작부에서 건조기를 쓸 때|Using the dryer from the lower panel|下段のパネルで乾燥機を操作する場合|使用下方面板操控烘干机')
+    const lowerPhoto=config.photos.find(src=>src.endsWith('/washer.jpg'))
+    return laundryFigure(photo,label,laundryPanels.dryer)+(lowerPhoto?`<details class="laundry-lower"><summary>${lower}</summary>${laundryFigure(lowerPhoto,lower,laundryPanels.lowerDryer)}</details>`:'')
+  }
+  return `<img class="shot" src="${photo}" alt="${label}" decoding="async">`
+}
+
 function detail(i){
 const [a,b,c]=items[i].slice(0,3).map(t),keys=items[i][3]
 const note = items[i][4]
 const message = note ? t(note.message) : ''
 const notice = note ? `<aside class="care-note"><strong>${t(note.title)}</strong><p>${message}</p></aside>` : ''
-modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${config.photos[i]?`<img class="shot" src="${config.photos[i]}" alt="${a}" decoding="async">`:''}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${detailPhoto(i,a)}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
 modal.showModal()
 const v=$('#voice');let on=false
 const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}
