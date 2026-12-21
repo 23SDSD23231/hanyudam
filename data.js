@@ -20,6 +20,38 @@ const summerCooling = {
     '空调安装在韩屋的木屋顶下方。为了养护木屋顶，夏季每使用空调1至2小时，请关机至少10分钟。感谢您的配合。'
   ].join('|')
 }
+const hairDryerLocations=[
+  {
+    "room": "침실 1 · 민화방|Bedroom 1 · Folk painting room|寝室1・民画の部屋|卧室1 · 民画房",
+    "location": "침대 두 개가 있는 민화방에서 둥근 거울 아래 화장대 오른쪽 수납칸을 열어 주세요. 안쪽 천 주머니에 헤어드라이어가 있어요.|In the room with two beds, open the right-hand compartment of the vanity beneath the round mirror. The hair dryer is in the cloth pouch inside.|ベッドが2台ある民画の部屋で、丸い鏡の下の化粧台の右側の収納を開けてください。中の布袋にドライヤーが入っています。|在有两张床的民画房，打开圆镜下方梳妆台右侧的储物格。吹风机在里面的布袋里。",
+    "photos": [
+      [
+        "photos/hair-dryer-vanity.webp",
+        "둥근 거울 아래 화장대|Vanity beneath the round mirror|丸い鏡の下の化粧台|圆镜下方的梳妆台"
+      ],
+      [
+        "photos/hair-dryer-vanity-pouch.webp",
+        "오른쪽 수납칸 속 천 주머니|Cloth pouch in the right-hand compartment|右側の収納にある布袋|右侧储物格里的布袋"
+      ]
+    ]
+  },
+  {
+    "room": "침실 3 · 마당방|Bedroom 3 · Courtyard room|寝室3・中庭に面した部屋|卧室3 · 庭院房",
+    "location": "마당으로 바로 나가는 방에서 침대 옆 낮은 자개장의 가운데 문을 열어 주세요. 안쪽 천 주머니에 헤어드라이어가 있어요.|In the room that opens directly onto the courtyard, open the center doors of the low mother-of-pearl cabinet beside the bed. The hair dryer is in the cloth pouch inside.|中庭に直接出られる部屋で、ベッド横の低い螺鈿の棚の中央の扉を開けてください。中の布袋にドライヤーが入っています。|在房门直通庭院的房间，打开床边矮款螺钿柜的中间柜门。吹风机在里面的布袋里。",
+    "photos": [
+      [
+        "photos/hair-dryer-cabinet.webp",
+        "침대 옆 자개장 가운데 문 안쪽|Inside the center doors of the cabinet by the bed|ベッド横の螺鈿の棚の中央の扉の内側|床边螺钿柜的中间柜门内"
+      ]
+    ]
+  }
+]
+const hairDryerItem=[
+  '헤어드라이어|Hair dryer|ヘアドライヤー|吹风机',
+  '침실 1 · 침실 3|Bedrooms 1 & 3|寝室1・3|卧室1和3',
+  [0,1,2,3].map(lang=>hairDryerLocations.map(room=>room.location.split('|')[lang]).join('/')).join('|')
+]
+
 const items=[
 ['시스템 에어컨(냉난방)|System AC (heating & cooling)|システムエアコン（冷暖房）|中央空调（冷暖）','각 방 천장 · 벽 조절기|Ceiling of each room · wall controller|各部屋の天井・壁の操作パネル|各房间天花板 · 墙上控制器','벽 조절기의 덮개를 내리고 ‘에어컨’ 칸 왼쪽 위의 전원 버튼을 누르세요. 초록 불이 켜지면 켜진 거예요./‘모드’를 눌러 냉방이나 난방을 고르세요. 지금 모드는 화면 위쪽에 나와요./‘온도’ + −로 온도를, ‘바람세기’로 바람을 맞추세요. 외출할 때는 전원을 꺼 주세요.|Lower the cover of the wall controller and press the power button at the top left of the “에어컨” (AC) block. A green light means it is on./Press “모드” (Mode) to choose cooling (냉방) or heating (난방). The current mode shows at the top of the screen./Set the temperature with “온도” + − and the fan with “바람세기”. Please switch off when you go out.|壁の操作パネルのカバーを下ろし、「에어컨」（エアコン）欄の左上の電源ボタンを押します。緑のランプがつけばオンです。/「모드」（モード）を押して冷房（냉방）か暖房（난방）を選びます。今のモードは画面の上に出ます。/「온도」の＋－で温度を、「바람세기」で風の強さを調節します。外出時は電源を切ってください。|放下墙上控制器的盖板，按“에어컨”（空调）区左上角的电源键。绿灯亮起即为开启。/按“모드”（模式）选择制冷（냉방）或制热（난방），当前模式显示在屏幕上方。/用“온도”＋－调节温度，用“바람세기”调节风量。外出时请关机。',[
 ['전원','에어컨 켜기 · 끄기|Turns the AC on or off|エアコンの電源オン・オフ|开关空调'],
@@ -55,7 +87,7 @@ const items=[
 ['온도 · 수압 + −','세기를 올리고 내려요. 점 다섯 개가 단계를 보여 줘요.|Turns the level up or down. The five dots show the level.|強さを上げ下げします。5つの点が段階を表します。|调高或调低档位，5个圆点表示档位。'],
 ['노즐 위치 ↑ ↓','물이 나오는 위치를 앞뒤로 옮겨요|Moves the spray forward or back|ノズルの位置を前後に動かします|前后调整喷嘴位置'],
 ['노즐청소','노즐을 꺼내 씻어요|Extends the nozzle for cleaning|ノズルを出して洗浄します|伸出喷嘴进行清洁'],
-['절전','변좌 보온을 줄여 전기를 아껴요|Power saving: less seat heating|節電：便座の保温を控えめにします|节电：降低座圈保温']]]]
+['절전','변좌 보온을 줄여 전기를 아껴요|Power saving: less seat heating|節電：便座の保温を控えめにします|节电：降低座圈保温']]],hairDryerItem]
 const sections=[
 [['창살이 그리는 시간|Time in the shadows|光と影の時間|光影里的时光','창가의 긴 탁자에 앉아 차 한 잔을 따라 보세요. 잔을 비울 즈음이면, 바닥에 드리운 창살 그림자가 처음과는 조금 다른 자리에 있을 거예요.|Pour yourself some tea at the long table by the window. By your last sip, the shadows of the window lattice will have shifted across the floor.|窓辺の長いテーブルでお茶を一杯。飲み終える頃には、床に映る格子の影が少し移動していることでしょう。|在窗边的长桌旁为自己倒一杯茶。喝完时，地上的窗格影子已悄悄挪了位置。']],[],
 [['아침 · 돌담길|Morning walk|朝の散歩|清晨散步','대문 밖 돌담을 따라 골목을 천천히 걸어 보세요.|Follow the stone walls through the lanes.|石垣沿いの路地を歩いてみましょう。|沿着石墙漫步小巷。'],['점심 · 동네 한 끼|Local lunch|昼ごはん|当地午餐','근처 한식당에서 제철 반찬이 나오는 백반을 찾아보세요.|Try a Korean set meal with seasonal sides.|旬のおかずが並ぶ韓国定食をどうぞ。|尝尝配有时令小菜的韩式套餐。'],['오후 · 찻집|Afternoon tea|午後のお茶|午后品茶','한옥 찻집에서 따뜻한 대추차와 한과를 즐겨 보세요.|Try jujube tea and traditional sweets.|韓屋の茶屋でなつめ茶と韓菓をどうぞ。|在韩屋茶馆品尝红枣茶与韩果。']],

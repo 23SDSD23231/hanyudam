@@ -54,7 +54,7 @@ ${archBlock(h.arch)}
 function page(p){
 if(p===2)return localPage()
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
-const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${device(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
+const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${manualIcon(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
 sections[p].map(([a,b,url,gurl],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}${gurl?`<a href="${gurl}" target="_blank" rel="noopener">${t(ui.gmap)} ${arrow(1)}</a>`:''}</div></li>`)
 return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}</ul>`}
 function render(){
@@ -110,12 +110,33 @@ function detailPhoto(i, label) {
   return `<img class="shot" src="${photo}" alt="${label}" decoding="async">`
 }
 
+
+function hairDryerGuide(){
+  return `<div class="hair-dryer-rooms">${hairDryerLocations.map(room=>`
+    <section class="hair-dryer-room">
+      <h3>${t(room.room)}</h3>
+      <p>${t(room.location)}</p>
+      <div class="hair-dryer-photos">
+        ${room.photos.map(([src,caption])=>`
+          <figure>
+            <img src="${src}" alt="${t(caption)}" width="750" height="1000" loading="lazy" decoding="async">
+            <figcaption>${t(caption)}</figcaption>
+          </figure>`).join('')}
+      </div>
+    </section>`).join('')}</div>`
+}
+function manualIcon(i){
+  return items[i]===hairDryerItem
+    ? svg('0 0 24 24',NAVI[2],'pic')
+    : device(i)
+}
+
 function detail(i){
 const [a,b,c]=items[i].slice(0,3).map(t),keys=items[i][3]
 const note = items[i][4]
 const message = note ? t(note.message) : ''
 const notice = note ? `<aside class="care-note"><strong>${t(note.title)}</strong><p>${message}</p></aside>` : ''
-modal.innerHTML=`<div class="sheet"><div class="top">${device(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${detailPhoto(i,a)}<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+modal.innerHTML=`<div class="sheet"><div class="top">${manualIcon(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${items[i]===hairDryerItem?hairDryerGuide():detailPhoto(i,a)+`<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>`}${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
 modal.showModal()
 const v=$('#voice');let on=false
 const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}

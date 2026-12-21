@@ -1,4 +1,4 @@
-﻿const name='hanyudam-v18-laundry-panels'
+﻿const name='hanyudam-v19-hair-dryer'
 const guideFiles=['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg']
 
 self.oninstall=event=>event.waitUntil((async()=>{

@@ -333,3 +333,12 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .laundry-lower{margin:0 0 20px;border-bottom:1px solid var(--rule)}
 .laundry-lower summary{cursor:pointer;padding:4px 0 12px;font-size:14px;line-height:1.45;word-break:normal}
 .laundry-lower .laundry-figure{margin-bottom:12px}
+
+.hair-dryer-room{border-top:1px solid var(--rule);padding:17px 0 22px}
+.hair-dryer-room h3{font-size:16px;line-height:1.45;margin-bottom:5px}
+.hair-dryer-room p{line-height:1.62;word-break:normal}
+.hair-dryer-photos{display:grid;grid-template-columns:repeat(2,minmax(0,245px));gap:12px;margin-top:12px}
+.hair-dryer-photos figure:only-child{grid-column:1 / -1;width:min(100%,270px)}
+.sheet .hair-dryer-photos img{max-height:none;background:#f2f2f0;margin:0 0 5px}
+.hair-dryer-photos figcaption{font-size:12px;line-height:1.4;color:var(--mute);word-break:normal}
+.hair-dryer-rooms + #voice{margin-top:0}
