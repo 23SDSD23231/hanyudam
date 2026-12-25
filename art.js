@@ -9,7 +9,8 @@ const chevron=()=>svg('0 0 10 18','<path d="M2 2l6 7-6 7"/>','go')
 const cross=()=>svg('0 0 20 20','<path d="M3 3l14 14M17 3 3 17"/>')
 const pics=[
 '<path d="M3 7h42"/><path d="M10 7v6h28V7"/><path d="M14 10h20"/><path d="M15 17c-1.6 2.8-3.6 5-6 7M33 17c1.6 2.8 3.6 5 6 7M24 17v7.5"/><circle cx="16" cy="35.5" r="3"/><path d="M16 29.5v1.6M16 39.9v1.6M10 35.5h1.6M20.4 35.5h1.6"/><path d="M32 30v11M27.2 32.75l9.6 5.5M27.2 38.25l9.6-5.5"/>',
-'<rect x="6" y="8" width="36" height="32" rx="1.5"/><rect x="10" y="12" width="28" height="12"/><path d="M14 21.5v-4l3-2.5 3 2.5v4z"/><path d="M24.5 17h7M24.5 20.5h5"/><rect x="10" y="29" width="5" height="6"/><rect x="18" y="28" width="4" height="8" rx="2"/><rect x="26" y="28" width="4" height="8" rx="2"/><rect x="33" y="29" width="5" height="6"/>',
+'<path d="M5 23 24 7l19 16"/><path d="M10 19v22h28V19"/><path d="M17.5 25c-2 2.2 2 3.8 0 6s2 3.8 0 6M24 25c-2 2.2 2 3.8 0 6s2 3.8 0 6M30.5 25c-2 2.2 2 3.8 0 6s2 3.8 0 6"/>',
+'<path d="M8 42V13a5 5 0 0 1 5-5h20a7 7 0 0 1 7 7v5H26v-4H16v26z"/><path d="M5 42h14"/><path d="M28.5 25v4M33 25v4M37.5 25v4M28.5 33v4M33 33v4M37.5 33v4"/>',
 '<rect x="9" y="5" width="30" height="38"/><path d="M9 13h30M14 9h7M32 9h2"/><circle cx="24" cy="28" r="9"/><path d="M18.5 30.5c3.6 2 7.4 2 11 0"/>',
 '<rect x="9" y="5" width="30" height="38"/><path d="M9 13h30M14 9h3M28 9h6"/><circle cx="24" cy="28" r="9"/><path d="M20.5 23.5c-1.3 1.5 1.3 2.5 0 4.5s1.3 3 0 4.5M24 23.5c-1.3 1.5 1.3 2.5 0 4.5s1.3 3 0 4.5M27.5 23.5c-1.3 1.5 1.3 2.5 0 4.5s1.3 3 0 4.5"/>',
 '<rect x="7" y="6" width="34" height="21"/><rect x="10" y="9" width="28" height="15"/><path d="M24 27v13M16.5 42.5c2.5-2 12.5-2 15 0"/>',

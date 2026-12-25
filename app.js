@@ -88,19 +88,32 @@ const laundryPanels={
     mode:'‘건조기’ 표시등|“건조기” (Dryer) light|「건조기」（乾燥機）の表示|“건조기”（烘干机）指示灯'
   }
 }
+const boilerPower='전원|Power|電源|电源'
+const boilerPanels={
+  heating:{
+    crop:'boiler', first:1, points:[[11.2,58.2,18.2,8.4],[18.1,75.8,13.2,12.4],[35,70.4,13.3,23.2]],
+    labels:[boilerPower,'난방|Heating|暖房|采暖','난방 온도|Heating temperature|暖房の温度|采暖温度']
+  },
+  hotWater:{
+    crop:'boiler', first:1, points:[[11.2,58.2,18.2,8.4],[69.6,76.4,13.6,12.6],[52.6,70.7,12.9,23.2]],
+    labels:[boilerPower,'온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
+  }
+}
 function laundryFigure(photo, alt, panel) {
-  const labels=[t(panel.mode),t('시작 버튼 · 3초 길게|Start · hold for 3 seconds|スタート・3秒長押し|启动键 · 长按3秒')]
+  const first=panel.first||2
+  const labels=panel.labels?panel.labels.map(t):[t(panel.mode),t('시작 버튼 · 3초 길게|Start · hold for 3 seconds|スタート・3秒長押し|启动键 · 长按3秒')]
   return `<figure class="laundry-figure">
     <div class="laundry-panel laundry-panel-${panel.crop}">
       <img class="shot" src="${photo}" alt="${alt}" decoding="async">
-      ${panel.points.map(([x,y,w,h],n)=>`<span class="laundry-target" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><b>${two(n+2)}</b></span>`).join('')}
+      ${panel.points.map(([x,y,w,h],n)=>`<span class="laundry-target" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><b>${two(n+first)}</b></span>`).join('')}
     </div>
-    <figcaption class="laundry-key">${labels.map((label,n)=>`<span><b>${two(n+2)}</b> ${label}</span>`).join('')}</figcaption>
+    <figcaption class="laundry-key">${labels.map((label,n)=>`<span><b>${two(n+first)}</b> ${label}</span>`).join('')}</figcaption>
   </figure>`
 }
 function detailPhoto(i, label) {
   const photo=config.photos[i]
   if (!photo) return ''
+  if (photo.endsWith('/boiler.jpg')) return laundryFigure(photo,label,items[i]===hotWaterItem?boilerPanels.hotWater:boilerPanels.heating)
   if (photo.endsWith('/washer.jpg')) return laundryFigure(photo,label,laundryPanels.washer)
   if (photo.endsWith('/dryer.jpg')) {
     const lower=t('아래 조작부에서 건조기를 쓸 때|Using the dryer from the lower panel|下段のパネルで乾燥機を操作する場合|使用下方面板操控烘干机')

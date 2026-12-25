@@ -322,6 +322,7 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
 .laundry-panel{position:relative;overflow:hidden;background:#f2f2f0}
 .laundry-panel-washer{aspect-ratio:1200 / 374}
 .laundry-panel-dryer{aspect-ratio:1200 / 347}
+.laundry-panel-boiler{aspect-ratio:1200 / 976}
 .sheet .laundry-panel img{position:absolute;inset-inline:0;width:100%;height:auto;max-height:none;margin:0}
 .sheet .laundry-panel-washer img{top:-41.71123%}
 .sheet .laundry-panel-dryer img{top:-25.36023%}

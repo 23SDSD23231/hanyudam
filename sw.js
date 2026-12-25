@@ -1,4 +1,4 @@
-﻿const name='hanyudam-v19-hair-dryer'
+﻿const name='hanyudam-v20-hot-water'
 const guideFiles=['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg']
 
 self.oninstall=event=>event.waitUntil((async()=>{
