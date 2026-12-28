@@ -100,6 +100,15 @@ const boilerPanels={
     labels:[boilerPower,boilerOn,'온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
   }
 }
+const annexPanel={
+  crop:'annex', first:1, points:[[20.7,35.2,18.6,9.5],[40.2,43.8,18.6,9.1],[18.6,88,63.2,10.6]],
+  labels:['전원|Power|電源|电源','모드|Mode|モード|模式','온도 · 풍량|Temperature · Fan speed|温度・風量|温度 · 风量']
+}
+const annexPhotos={
+  place:[['photos/annex-ac-unit.jpg',720,720,'서까래 아래 벽걸이 본체|Wall unit under the rafters|垂木の下の壁掛け本体|椽下的壁挂空调'],['photos/annex-ac-holder.jpg',720,720,'벽 스위치 옆 리모컨|Remote beside the light switch|壁のスイッチの横のリモコン|墙上开关旁的遥控器']],
+  mode:[['photos/annex-ac-heat.jpg',480,392,'‘난방’ · 따뜻하게|“난방” · Heating|「난방」・暖房|“난방” · 制热'],['photos/annex-ac-cool.jpg',480,392,'‘냉방’ · 시원하게|“냉방” · Cooling|「냉방」・冷房|“냉방” · 制冷']]
+}
+const photoPair=list=>`<div class="hair-dryer-photos photo-pair">${list.map(([src,w,h,caption])=>`<figure><img src="${src}" alt="${t(caption)}" width="${w}" height="${h}" decoding="async"><figcaption>${t(caption)}</figcaption></figure>`).join('')}</div>`
 function laundryFigure(photo, alt, panel) {
   const first=panel.first||2
   const labels=panel.labels?panel.labels.map(t):[t(panel.mode),t('시작 버튼 · 3초 길게|Start · hold for 3 seconds|スタート・3秒長押し|启动键 · 长按3秒')]
@@ -114,6 +123,7 @@ function laundryFigure(photo, alt, panel) {
 function detailPhoto(i, label) {
   const photo=config.photos[i]
   if (!photo) return ''
+  if (photo.endsWith('/annex-ac-remote.jpg')) return photoPair(annexPhotos.place)+laundryFigure(photo,label,annexPanel)+photoPair(annexPhotos.mode)
   if (photo.endsWith('/boiler-on.jpg')) return laundryFigure(photo,label,items[i]===hotWaterItem?boilerPanels.hotWater:boilerPanels.heating)
   if (photo.endsWith('/washer.jpg')) return laundryFigure(photo,label,laundryPanels.washer)
   if (photo.endsWith('/dryer.jpg')) {
