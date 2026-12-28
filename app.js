@@ -89,14 +89,15 @@ const laundryPanels={
   }
 }
 const boilerPower='전원|Power|電源|电源'
+const boilerOn='화면 표시|On screen|画面の表示|屏幕显示'
 const boilerPanels={
   heating:{
-    crop:'boiler', first:1, points:[[11.2,58.2,18.2,8.4],[18.1,75.8,13.2,12.4],[35,70.4,13.3,23.2]],
-    labels:[boilerPower,'난방|Heating|暖房|采暖','난방 온도|Heating temperature|暖房の温度|采暖温度']
+    crop:'boiler', first:1, points:[[6.6,51.4,20.8,8.4],[15.9,22.6,18.6,19.9],[14,70.2,13.5,12.6],[33.4,64.5,12.9,25]],
+    labels:[boilerPower,boilerOn,'난방|Heating|暖房|采暖','난방 온도|Heating temperature|暖房の温度|采暖温度']
   },
   hotWater:{
-    crop:'boiler', first:1, points:[[11.2,58.2,18.2,8.4],[69.6,76.4,13.6,12.6],[52.6,70.7,12.9,23.2]],
-    labels:[boilerPower,'온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
+    crop:'boiler', first:1, points:[[6.6,51.4,20.8,8.4],[67.5,22.6,17,19.9],[71.8,71.4,14.1,13.1],[52.7,65,12.8,25]],
+    labels:[boilerPower,boilerOn,'온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
   }
 }
 function laundryFigure(photo, alt, panel) {
@@ -113,7 +114,7 @@ function laundryFigure(photo, alt, panel) {
 function detailPhoto(i, label) {
   const photo=config.photos[i]
   if (!photo) return ''
-  if (photo.endsWith('/boiler.jpg')) return laundryFigure(photo,label,items[i]===hotWaterItem?boilerPanels.hotWater:boilerPanels.heating)
+  if (photo.endsWith('/boiler-on.jpg')) return laundryFigure(photo,label,items[i]===hotWaterItem?boilerPanels.hotWater:boilerPanels.heating)
   if (photo.endsWith('/washer.jpg')) return laundryFigure(photo,label,laundryPanels.washer)
   if (photo.endsWith('/dryer.jpg')) {
     const lower=t('아래 조작부에서 건조기를 쓸 때|Using the dryer from the lower panel|下段のパネルで乾燥機を操作する場合|使用下方面板操控烘干机')
