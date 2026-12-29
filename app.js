@@ -55,12 +55,20 @@ function page(p){
 if(p===2)return localPage()
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
 const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${manualIcon(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
-sections[p].map(([a,b,url,gurl],i)=>`<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${url?`<a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>`:''}${gurl?`<a href="${gurl}" target="_blank" rel="noopener">${t(ui.gmap)} ${arrow(1)}</a>`:''}</div></li>`)
+sections[p].map(([a,b,url,gurl],i)=>{
+const directions=url?`<div class="directions"><a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>
+<a href="${gurl}" target="_blank" rel="noopener">${t(ui.gmap)} ${arrow(1)}</a></div>`:''
+return `<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${directions}</div></li>`})
 return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}</ul>`}
 function render(){
+disposeLocal()
 let p=pages.indexOf(location.hash.slice(1));if(p<0)p=0
-document.documentElement.lang=langs[lang];document.body.dataset.page=pages[p]
-$('nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${navIcon(i)}<span>${t(labels[i])}</span></a>`).join('')
+document.documentElement.lang=langs[lang]
+document.title=t(labels[p])+' · HANYUDAM'
+$('body > nav').setAttribute('aria-label',t('안내|Pages|メニュー|菜单'))
+$('select').setAttribute('aria-label',t('언어|Language|言語|语言'))
+document.body.dataset.page=pages[p]
+$('body > nav').innerHTML=pages.map((id,i)=>`<a href="#${id}" ${p===i?'aria-current="page"':''}>${navIcon(i)}<span>${t(labels[i])}</span></a>`).join('')
 main.innerHTML=(p===0?home():page(p))+`<footer class="wrap">${config.contact?`<a href="tel:${config.contact}">${config.contact}</a>`:''}${config.demo?`<span>${t(ui.demo)}</span>`:''}</footer>`
 if(p===0)carousel()
 if(p===2)initLocal()}
@@ -89,15 +97,14 @@ const laundryPanels={
   }
 }
 const boilerPower='전원|Power|電源|电源'
-const boilerOn='화면 표시|On screen|画面の表示|屏幕显示'
 const boilerPanels={
   heating:{
     crop:'boiler', first:1, points:[[6.6,51.4,20.8,8.4],[15.9,22.6,18.6,19.9],[14,70.2,13.5,12.6],[33.4,64.5,12.9,25]],
-    labels:[boilerPower,boilerOn,'난방|Heating|暖房|采暖','난방 온도|Heating temperature|暖房の温度|采暖温度']
+    labels:[boilerPower,'빨간 집 모양|Red house icon|赤い家のマーク|红色房子图标','난방|Heating|暖房|采暖','난방 온도|Heating temperature|暖房の温度|采暖温度']
   },
   hotWater:{
     crop:'boiler', first:1, points:[[6.6,51.4,20.8,8.4],[67.5,22.6,17,19.9],[71.8,71.4,14.1,13.1],[52.7,65,12.8,25]],
-    labels:[boilerPower,boilerOn,'온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
+    labels:[boilerPower,'빨간 수도꼭지 모양|Red tap icon|赤い蛇口のマーク|红色水龙头图标','온수|Hot water|給湯|热水','온수 온도|Water temperature|お湯の温度|热水温度']
   }
 }
 const annexPanel={
@@ -109,19 +116,20 @@ const annexPhotos={
   mode:[['photos/annex-ac-heat.jpg',480,392,'‘난방’ · 따뜻하게|“난방” · Heating|「난방」・暖房|“난방” · 制热'],['photos/annex-ac-cool.jpg',480,392,'‘냉방’ · 시원하게|“냉방” · Cooling|「냉방」・冷房|“냉방” · 制冷']]
 }
 const annexHeaterPanel={
-  crop:'heater', first:1, points:[[65.8,34.5,11.9,14.5],[42.9,14.2,13,14.2],[64.6,14.5,10.7,10.4],[22.3,14.5,10.7,10.4],[44.2,34.5,11.9,14.5],[22,34.5,11.9,14.5]],
+  crop:'heater', letters:true, points:[[65.8,34.5,11.9,14.5],[42.9,14.2,13,14.2],[64.6,14.5,10.7,10.4],[22.3,14.5,10.7,10.4],[44.2,34.5,11.9,14.5],[22,34.5,11.9,14.5]],
   labels:['전원|Power|電源|电源','풍속설정|Mode|モード|模式','온도 올리기|Temperature up|温度を上げる|升温','온도 내리기|Temperature down|温度を下げる|降温','타이머|Timer|タイマー|定时','회전|Oscillation|首振り|左右摆动']
 }
 const photoPair=list=>`<div class="hair-dryer-photos photo-pair">${list.map(([src,w,h,caption])=>`<figure><img src="${src}" alt="${t(caption)}" width="${w}" height="${h}" decoding="async"><figcaption>${t(caption)}</figcaption></figure>`).join('')}</div>`
 function laundryFigure(photo, alt, panel) {
-  const first=panel.first||2
+  // Heater buttons do not correspond one-to-one to the numbered instructions.
+  const marker=n=>panel.letters?'ABCDEF'[n]:two(n+(panel.first||2))
   const labels=panel.labels?panel.labels.map(t):[t(panel.mode),t('시작 버튼 · 3초 길게|Start · hold for 3 seconds|スタート・3秒長押し|启动键 · 长按3秒')]
   return `<figure class="laundry-figure">
     <div class="laundry-panel laundry-panel-${panel.crop}">
       <img class="shot" src="${photo}" alt="${alt}" decoding="async">
-      ${panel.points.map(([x,y,w,h],n)=>`<span class="laundry-target" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><b>${two(n+first)}</b></span>`).join('')}
+      ${panel.points.map(([x,y,w,h],n)=>`<span class="laundry-target" aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><b>${marker(n)}</b></span>`).join('')}
     </div>
-    <figcaption class="laundry-key">${labels.map((label,n)=>`<span><b>${two(n+first)}</b> ${label}</span>`).join('')}</figcaption>
+    <figcaption class="laundry-key">${labels.map((label,n)=>`<span><b>${marker(n)}</b> ${label}</span>`).join('')}</figcaption>
   </figure>`
 }
 function detailPhoto(i, label) {
@@ -156,7 +164,7 @@ function hairDryerGuide(){
 }
 function manualIcon(i){
   return items[i]===hairDryerItem
-    ? svg('0 0 24 24',NAVI[2],'pic')
+    ? svg('0 0 48 48','<path d="M5 11l21-4a10 10 0 1 1 0 20L5 23zM10 10v14M30 8v18M34 11v12M18 26l5 15h7l-4-14M27 41v2q0 2 3 2h6"/><path d="M21 31h3M22 34h3"/>','pic')
     : device(i)
 }
 
@@ -165,8 +173,9 @@ const [a,b,c]=items[i].slice(0,3).map(t),keys=items[i][3]
 const note = items[i][4]
 const message = note ? t(note.message) : ''
 const notice = note ? `<aside class="care-note"><strong>${t(note.title)}</strong><p>${message}</p></aside>` : ''
-modal.innerHTML=`<div class="sheet"><div class="top">${manualIcon(i)}<button class="close" aria-label="Close" onclick="modal.close()">${cross()}</button></div><p class="loc">${b}</p><h2>${a}</h2>${notice}${items[i]===hairDryerItem?hairDryerGuide():detailPhoto(i,a)+`<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>`}${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
+modal.innerHTML=`<div class="sheet"><div class="top">${manualIcon(i)}<p class="loc">${b}</p><button class="close" aria-label="${t('닫기|Close|閉じる|关闭')}" autofocus onclick="modal.close()">${cross()}</button></div><h2 id="dialog-title">${a}</h2>${notice}${items[i]===hairDryerItem?hairDryerGuide():detailPhoto(i,a)+`<ol>${c.split('/').map((s,k)=>`<li><span>${two(k+1)}</span>${s}</li>`).join('')}</ol>`}${keys?`<h3 class="keyh">${t(ui.keys)}</h3><dl class="keys">${keys.map(([k,v])=>`<dt lang="ko">${k}</dt><dd>${t(v)}</dd>`).join('')}</dl>`:''}<button id="voice">${t(ui.listen)}</button><p role="status"></p>${config.demo?`<em>${t(ui.demoItem)}</em>`:''}</div>`
 modal.showModal()
+modal.scrollTop=0
 const v=$('#voice');let on=false
 const idle=()=>{on=false;v.textContent=t(ui.listen)},fail=()=>{$('dialog p[role]').textContent=t(ui.fail);idle()}
 v.onclick=()=>{
@@ -179,6 +188,10 @@ on=true;v.textContent=t(ui.stop);speechSynthesis.speak(u)}}
 modal.onclose=()=>window.speechSynthesis?.cancel()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 $('select').onchange=e=>setLang(+e.target.value)
+$('body > nav').onclick=e=>{
+  const link=e.target.closest('a[aria-current]')
+  if(link&&link.hash===location.hash){e.preventDefault();scrollTo(0,0)}
+}
 onhashchange=()=>{if(modal.open)modal.close();render();scrollTo(0,0)}
 render()
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
