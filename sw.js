@@ -1,4 +1,4 @@
-﻿const name='hanyudam-v22-annex-ac'
+﻿const name='hanyudam-v23-annex-heater'
 const guideFiles=['./','index.html','style.css','data.js','app.js','art.js','fonts.css','geo.js','local.js','local-app.js','map.svg']
 
 self.oninstall=event=>event.waitUntil((async()=>{
