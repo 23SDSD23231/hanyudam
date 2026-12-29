@@ -283,6 +283,7 @@ dialog{margin:auto;width:560px;max-height:86vh;border:1px solid var(--ink)}
   .mapwrap{position:static}
   .lwrap{--map-offset:12px}
 }
+.entries .address-ko{color:var(--mute);font-size:14px;user-select:all}
 .directions{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:5px}
 @media(max-width:374px){
   .directions{gap:0 12px}

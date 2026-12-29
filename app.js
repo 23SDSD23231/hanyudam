@@ -54,9 +54,14 @@ ${archBlock(h.arch)}
 function page(p){
 if(p===2)return localPage()
 const head=`<header class="ph wrap"><p class="no">${two(p+1)} / 04<span>${en[p]}</span></p><h1>${t(labels[p])}</h1><p class="sub">${t(subtitles[p])}</p></header>`
-const list=p===1?items.map(([a,b],i)=>`<li><button onclick="detail(${i})">${manualIcon(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`):
+// The photo and icon arrays still use the original item indices.
+const first=[floorHeatingItem,hotWaterItem]
+const list=p===1?[...first,...items.filter(item=>!first.includes(item))].map(item=>{
+const i=items.indexOf(item),[a,b]=item
+return `<li><button aria-haspopup="dialog" onclick="detail(${i})">${manualIcon(i)}<span class="n">${t(a)}</span><span class="loc">${t(b)}</span>${chevron()}</button></li>`}):
 sections[p].map(([a,b,url,gurl],i)=>{
-const directions=url?`<div class="directions"><a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>
+const directions=url?`${lang?`<p class="address-ko" lang="ko">${HOUSE_Q}</p>`:''}
+<div class="directions"><a href="${url}" target="_blank" rel="noopener">${t(ui.map)} ${arrow(1)}</a>
 <a href="${gurl}" target="_blank" rel="noopener">${t(ui.gmap)} ${arrow(1)}</a></div>`:''
 return `<li><span class="k">${two(i+1)}</span><div><h2>${t(a)}</h2><p>${t(b)}</p>${directions}</div></li>`})
 return head+`<ul class="list wrap ${p===1?'devices':'entries'}">${list.join('')}</ul>`}
